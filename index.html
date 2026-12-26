@@ -1,0 +1,1119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>StudyFlow</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#2f6f62">
+<style>
+:root,[data-t=light]{--bg:#f3f5f9;--card:#fff;--fg:#1b2333;--mut:#667089;--line:#e2e6ef;--acc:#4f46e5;--acc2:#7c6cf0;--on:#fff;color-scheme:light}
+[data-t=dark]{--bg:#0f1117;--card:#1a1e29;--fg:#eef0f7;--mut:#9aa3ba;--line:#2e3445;--acc:#8b83ff;--acc2:#b39bff;--on:#100e24;color-scheme:dark}
+[data-t=ocean]{--bg:#07202e;--card:#0e3044;--fg:#e8f6fb;--mut:#94bccd;--line:#1d4a63;--acc:#38c6d9;--acc2:#6ee7c8;--on:#04202a;color-scheme:dark}
+[data-t=forest]{--bg:#eef4ea;--card:#fbfdf8;--fg:#1f2b1d;--mut:#5f7059;--line:#d6e2ce;--acc:#2f7a45;--acc2:#6a9a2f;--on:#fff;color-scheme:light}
+[data-t=sakura]{--bg:#fff3f6;--card:#fff;--fg:#3a1e2a;--mut:#8a6272;--line:#f4d6df;--acc:#b83267;--acc2:#e0679a;--on:#fff;color-scheme:light}
+:root{--pin:#e0a100}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0 auto;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif;padding:12px 14px 100px;max-width:540px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:23px;margin:4px 0;letter-spacing:-.02em;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:13px;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+button,input,textarea,select{font:inherit;color:var(--fg)}option{background:var(--card);color:var(--fg)}
+button{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:42px;padding:6px 13px}
+button.sel{background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--on);border-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.hero,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin:8px 0;box-shadow:0 3px 14px #0000000d}
+.hero{display:flex;gap:8px;align-items:center}.danger{border-color:#c0392b}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 13px;margin:8px 0;min-height:58px;box-shadow:0 2px 8px #0000000a}
+.row span.nm{flex:1;min-width:120px;overflow-wrap:anywhere}.row input[type=checkbox]{width:30px;height:30px;accent-color:var(--acc)}
+.pin{border:2px solid var(--pin)}.mini{min-height:32px;padding:2px 10px;font-size:13px}
+.sub{display:block;color:var(--mut);font-size:12px}.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tag{font-size:11px;border-radius:20px;padding:1px 9px;color:#fff}
+.num{width:60px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;height:42px}.step{width:42px;padding:0}
+.grab{touch-action:none;cursor:grab;width:38px;padding:0}.drag{opacity:.5}.panel{display:block;padding:14px}.row{scroll-margin-top:10px}.chips{scroll-margin-top:10px}summary.row{cursor:pointer}.panel label{display:block;margin-top:6px}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:3px 0 8px}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .5s ease}
+.mut{color:var(--mut);font-size:13px}
+textarea,.add{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:42px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:center;padding:5px 1px;border-bottom:1px solid var(--line)}td:first-child{text-align:start}th button{padding:2px;width:100%;min-width:32px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal button{display:flex;flex-direction:column;align-items:center;min-width:0;min-height:52px;padding:2px 0}.cal .some{border-color:var(--acc);border-width:2px}
+.fires{display:flex;gap:1px;align-items:flex-end;justify-content:center;flex-wrap:wrap;min-height:16px}
+.head{display:flex;justify-content:space-between;align-items:center;margin:14px 0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:5px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+nav button{flex:1;min-width:0;padding:4px 2px;font-size:13px;border-color:transparent}html[lang=ru] nav button{font-size:11px;padding:4px 0}
+body.typing nav{display:none}input,textarea,select{scroll-margin:90px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.block{min-height:48px;border:2px dashed var(--line);border-radius:16px;padding:0 6px;margin:6px 0}.block:empty::after{content:var(--drop,'Drop here');display:block;text-align:center;color:var(--mut);font-size:13px;line-height:44px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}.days button{padding:4px 0;min-width:0;font-size:13px;line-height:1.3}button:disabled{opacity:.45}
+.ember{overflow:visible}
+.ember.live .o{animation:sway 2.6s ease-in-out infinite;transform-origin:12px 23px}
+.ember.live .mi{animation:flick 1.5s ease-in-out infinite;transform-origin:12px 22px}
+.ember.live .co{animation:flick 1.1s ease-in-out infinite reverse;transform-origin:12px 22px}
+@keyframes sway{0%,100%{transform:scale(1,1) skewX(0)}35%{transform:scale(.97,1.04) skewX(1.6deg)}70%{transform:scale(1.02,.98) skewX(-1.4deg)}}
+@keyframes flick{0%,100%{transform:scale(1,1)}50%{transform:scale(.92,1.1)}}
+.weekpic{display:flex;gap:14px;align-items:center;margin-top:10px;text-align:start}.weekpic svg{flex:none;overflow:visible}
+@media (prefers-reduced-motion:reduce){.ember.live path{animation:none}}
+/* wide screens (PC): menu at the side, wider page; phones are unaffected */
+@media (min-width:900px) and (min-height:500px){
+ body{box-sizing:border-box;max-width:1080px;padding:20px 32px 40px;padding-inline-start:252px;font-size:16px}
+ nav,body.typing nav{display:flex;flex-direction:column;top:0;bottom:0;right:auto;left:auto;inset-inline-start:0;width:220px;box-sizing:border-box;padding:24px 14px;border-top:0;border-inline-end:1px solid var(--line)}
+ nav button,html[lang=ru] nav button{flex:none;font-size:16px;padding:12px 16px;text-align:start;cursor:pointer}
+ button,input[type=checkbox],select,summary{cursor:pointer}
+ button:hover{filter:brightness(.96)}
+ .cal{gap:8px}.cal button{min-height:84px;padding:8px 0}
+}
+</style></head><body><header><h1>StudyFlow</h1><div><button id="help" aria-label="How it works">?</button> <button id="theme" aria-label="Toggle dark mode">◐</button></div></header><main id="m"></main>
+<nav><button data-v="today">Today</button><button data-v="week">Week</button><button data-v="cal">Calendar</button><button data-v="classes">Classes</button><button data-v="more">More</button></nav>
+<script>
+'use strict';
+const KEY='studyflow1',VERSION=2,MAIN='u';
+const TIMES=['Morning','Afternoon','After class','Evening','Weekend'];
+const TAGC=['#2563eb','#15803d','#0f766e','#a16207','#7c5a3a','#64748b','#b91c1c','#be185d','#7e22ce','#c2410c'],TAGN=['Blue','Green','Teal','Yellow','Brown','Grey','Red','Pink','Purple','Orange'];
+const THEMES=[['light','Light'],['dark','Dark'],['ocean','Ocean'],['forest','Forest'],['sakura','Sakura']];
+const FIRE=['#FFD1E2','#FFB0D0','#FF8FBF','#F66FA9','#F77975','#F58A60','#F49A4F','#E98235','#FFD66B','#FBC64B','#F0B735','#DFA626','#E85B48','#DF4141','#CC3045','#AD294F','#A83279','#87318B','#642A83','#351044'];
+const PM=['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Dey','Bahman','Esfand'];
+const KM=['Xakelêwe','Gulan','Cozerdan','Pûşper','Gelawêj','Xermanan','Rezber','Gelarêzan','Sermawez','Befranbar','Rêbendan','Reşeme'],KY=1321;
+const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const $=id=>document.getElementById(id),m=$('m');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const u=v=>`<bdi>${esc(v)}</bdi>`;
+const uid=p=>p+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const date=k=>new Date(k+'T12:00');
+const plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const shift=(k,n)=>key(plus(date(k),n));
+const today=()=>key(new Date());
+
+/* ---------- data ---------- */
+const fresh=()=>({v:VERSION,theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',survival:false,focus:false,persian:false,moon:false,lang:'en',sound:true,blocks:TIMES.map((name,n)=>({name,start:['06:00','12:00','15:00','18:00','23:59'][n]})),byTime:false,days:{},exams:[],classes:[],plans:[],saved:[],tags:[],
+lists:[{id:'u',name:'Must'},{id:'p',name:'Should'},{id:'f',name:'Fun'}],
+items:[{id:'ex1',name:'Book',g:'u'},{id:'ex2',name:'Personal goal',g:'p'},{id:'ex3',name:'Entertainment',g:'f'}]});
+function migrate(o){const n=Object.assign(fresh(),o);
+if(!(o.v>=2)){n.lists=(o.lists||[{id:'u',name:'Must'},{id:'p',name:'Should'}]).map(l=>({id:l.id,name:l.name=='Priority'?'Must':l.name=='Optional'?'Should':l.name,...(l.until?{until:l.until}:{})}));
+ if(!n.lists.some(l=>l.name=='Fun')&&n.lists.filter(l=>!l.until).length<6)n.lists.push({id:'f',name:'Fun'});
+ n.items=o.items||[];n.exams=(o.exams||[]).map((e,i)=>({...e,id:e.id||'e'+i}));
+ n.classes=(o.classes||[]).map(c=>({...c,time:c.start?(c.start<'12:00'?'Morning':c.start<'17:00'?'Afternoon':'Evening'):''}))}
+n.v=VERSION;if(!['en','fa','ru','fr','ku','ckb'].includes(n.lang))n.lang='en';return n}
+let S,stored=null;
+try{stored=localStorage.getItem(KEY)}catch(e){}
+try{const o=stored&&JSON.parse(stored);if(o&&!(o.v>=2))localStorage.setItem(KEY+'_before_v2',stored);S=o?migrate(o):fresh()}catch(e){S=fresh()}
+/* a one-week class is stored with its exact date, so changing calendar cannot hide it */
+function datedClasses(){for(const c of S.classes)if(c.week){c.date=shift(c.week,(c.day-date(c.week).getDay()+7)%7);delete c.week}}
+datedClasses();
+/* a weekly class can be changed or moved for one week: over[usual date] holds the change, over.to the new date */
+function classesOn(k){const out=[],wd=date(k).getDay();
+ for(const c of S.classes){if(c.date){if(c.date==k)out.push({...c});continue}
+  const o=c.over?.[k];
+  if(c.day==wd&&(!c.from||k>=c.from)&&(!c.until||k<c.until)&&!o?.off&&!(o?.to&&o.to!=k))out.push({...c,...o,changed:!!o,orig:k});
+  for(const[a,x]of Object.entries(c.over||{}))if(a!=k&&x.to==k&&!x.off)out.push({...c,...x,changed:true,orig:a})}
+ return out.sort((a,b)=>(a.start||'99').localeCompare(b.start||'99'))}
+const blocksOn=k=>S.blocks.filter(b=>!b.until||k<b.until).map(b=>b.name);
+const blockOpts=keep=>[['','Any time'],...[...new Set([...blocksOn(today()),...(keep?[keep]:[])])].map(x=>[x,x])];
+function blockOf(t){if(!t)return'';const on=S.blocks.filter(b=>!b.until),own=on.find(b=>b.end&&t>=b.start&&t<b.end);if(own)return own.name;
+ const d=t<'12:00'?'Morning':t<'17:00'?'Afternoon':'Evening';return on.find(b=>b.name==d||b.was==d)?.name||''}
+const dv=k=>{if(!k)return'';if(!S.persian)return k;const p=P(date(k));return`${p.y}/${String(p.m).padStart(2,'0')}/${String(p.d).padStart(2,'0')}`};
+let cweek=null,copen=null,editAll=false,bopen=null,bsort=false;
+const hours=b=>b.start?(b.end?b.start+'–'+b.end:b.start+' →'):'No hours';
+function blockRows(){return S.blocks.filter(b=>!b.until).map(b=>{const n=esc(b.name);return`<div class="row" data-row="${n}" data-g="blk">${bsort?`<button class="grab" data-grab="${n}" aria-label="Drag to reorder, or use arrow keys">⠿</button>`:''}<span class="nm">${n}<small class="sub"><bdi>${hours(b)}</bdi></small></span>${bsort?'':`<button class="step" data-a="bopen" data-id="${n}" aria-label="Change ${n}">✎</button><button class="step" data-a="bdel" data-id="${n}" aria-label="Delete ${n}">✕</button>`}</div>${!bsort&&bopen==b.name?`<div class="row panel"><label class="mut">Name<input class="add" id="be-name" value="${n}"></label><label class="mut">From<input class="add" type="time" id="be-start" value="${esc(b.start||'')}"></label><label class="mut">To<input class="add" type="time" id="be-end" value="${esc(b.end||'')}"></label><div class="chips">${chip('bsave','Save',true,`data-id="${n}"`)}</div></div>`:''}`}).join('')}
+function renameBlock(old,name){const swap=(o,k)=>{if(o&&o[k]===old)o[k]=name};
+ S.blocks=S.blocks.filter(b=>!(b.until&&same(b.name,name)));
+ S.items.forEach(i=>swap(i,'time'));S.classes.forEach(c=>{swap(c,'time');for(const q in c.over||{})swap(c.over[q],'time')});
+ (S.saved||[]).forEach(p=>p.items.forEach(i=>swap(i,'time')));
+ for(const d of Object.values(S.days))for(const id in d.time||{})swap(d.time,id);
+ const b=S.blocks.find(b=>!b.until&&b.name===old);b.was=b.was||old;b.name=name}
+function orderBlocks(names){const on=S.blocks.filter(b=>!b.until).sort((a,b)=>names.indexOf(a.name)-names.indexOf(b.name));S.blocks=[...on,...S.blocks.filter(b=>b.until)]}
+const series=c=>S.classes.filter(a=>(a.series||a.id)==(c.series||c.id)).sort((a,b)=>(a.from||'').localeCompare(b.from||''));
+const lastDay=c=>{const u=series(c).at(-1).until;return u?shift(u,-1):''};
+const save=later=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Could not save on this device')}track(later===true)};
+const blank=()=>({v:{},note:'',energy:'',survival:false});
+const day=k=>S.days[k]||{...blank(),survival:k==today()&&S.survival};
+const put=(k,f)=>{const d=day(k);f(d);S.days[k]=d;d.ok=complete(k)};
+const map=(d,n)=>d[n]||(d[n]={});
+
+/* ---------- which tasks belong to a day ---------- */
+const planAt=k=>S.plans.find(p=>k>=p.start&&k<=p.end);
+const scheduled=(i,k)=>!i.days?.length||i.days.includes(date(k).getDay());
+const paused=(i,k)=>(i.pauses||[]).some(([a,b])=>k>=a&&(!b||k<b));
+const exists=(i,k)=>{if(i.only)return i.only==k||!!i.also?.includes(k);
+ return (i.plan||null)==(planAt(k)?.id||null)&&(!i.from||k>=i.from)&&(!i.until||k<i.until)&&!paused(i,k)};
+const nameOn=(i,k,d)=>d.names?.[i.id]??[...(i.hist||[])].reverse().find(h=>k>=h.from)?.name??i.name;
+const list=(k,d=day(k))=>S.items.filter(i=>(d.v[i.id]>0)||d.pin?.[i.id]||(exists(i,k)&&!d.skip?.[i.id]&&(i.only||scheduled(i,k))));
+const goal=(d,i)=>d.goal?.[i.id]||(i.num&&!i.weekly&&i.target)||1;
+const done=(d,i)=>(d.v[i.id]||0)>=goal(d,i);
+const counts=(d,i)=>i.weekly?d.v[i.id]>0:done(d,i);
+const weekStart=()=>S.persian?6:1;
+const weekOrder=()=>[...Array(7).keys()].map(n=>(weekStart()+n)%7);
+const weekKeys=k=>{const x=plus(date(k),-((date(k).getDay()-weekStart()+7)%7));return[...Array(7).keys()].map(n=>key(plus(x,n)))};
+const weekTotal=(i,k)=>weekKeys(k).reduce((t,x)=>{const v=S.days[x]?.v[i.id]||0;return t+(i.num?v:v>0?1:0)},0);
+const dayList=(k,g)=>{const d=day(k);return list(k,d).filter(i=>i.g==g)};
+function weekProg(k,g){const ks=weekKeys(k);let n=0,all=0;
+ for(const i of S.items){if(g&&i.g!=g)continue;
+  const on=ks.filter(x=>{const d=day(x);return list(x,d).includes(i)&&!((d.pause||d.shield||d.rest)&&!(d.v[i.id]>0))});if(!on.length)continue;
+  if(i.weekly&&!i.only){if(i.num){all++;n+=Math.min(1,weekTotal(i,k)/i.weekly)}else{all+=i.weekly;n+=Math.min(i.weekly,weekTotal(i,k))}}
+  else{all+=on.length;n+=on.filter(x=>counts(day(x),i)).length}}
+ return{n:Math.floor(n),all,p:all?n/all:0}}
+function todayProg(k){return lists(k).reduce((a,l)=>{const r=ratio(k,l.id);return{n:a.n+r.n,all:a.all+r.all}},{n:0,all:0})}
+function ratio(k,g){const d=day(k),a=dayList(k,g).filter(i=>!i.weekly||counts(d,i)||weekKeys(k).filter(x=>x<k).reduce((t,x)=>{const v=S.days[x]?.v[i.id]||0;return t+(i.num?v:v>0?1:0)},0)<i.weekly),n=a.filter(i=>counts(d,i)).length;return{n,all:a.length,p:a.length?n/a.length:0}}
+const required=(k,d=day(k))=>list(k,d).filter(i=>!i.weekly&&(d.survival?i.core:i.g==MAIN));
+function complete(k){const d=S.days[k]||day(k),r=required(k,d);return r.length>0&&r.every(i=>done(d,i))}
+const lit=k=>{const d=day(k);return list(k,d).some(i=>i.g==MAIN&&counts(d,i))};
+const neutral=k=>{const d=day(k);return !!(d.shield||d.pause||d.rest)||(S.items.length>0&&!dayList(k,MAIN).some(i=>!i.weekly))};
+function streaks(){const t=today(),first=Object.keys(S.days).sort()[0]||t;let best=0,run=0;
+ for(let k=first;k<=t;k=shift(k,1)){if(lit(k))best=Math.max(best,++run);else if(!neutral(k)&&k!=t)run=0}return[run,best]}
+
+/* ---------- calendars ---------- */
+const pf=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'});
+const iran=d=>{const o={};for(const x of pf.formatToParts(d))o[x.type]=parseInt(x.value);return{y:o.year,m:o.month,d:o.day}};
+const P=d=>S.persian?(x=>S.kurdish?{...x,y:x.y+KY}:x)(iran(d)):{y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate()};
+const monthStart=d=>plus(d,1-P(d).d);
+const addMonths=(d,n)=>{let x=monthStart(d);for(;n>0;n--)x=monthStart(plus(x,31));for(;n<0;n++)x=monthStart(plus(x,-1));return x};
+const monthName=n=>S.persian?(S.kurdish?(KMS[lang()]||KM):(IM[lang()]||PM))[n-1]:GM[lang()][n-1];
+const fmt=k=>{const p=P(date(k));return`${p.d} ${monthName(p.m)} ${p.y}`};
+function fromIran(y,mo,dd){const g=plus(new Date(y+621,2,21,12),(mo-1)*30+dd-1);for(let n=-20;n<=20;n++){const x=plus(g,n),p=iran(x);if(p.y==y&&p.m==mo&&p.d==dd)return key(x)}return''}
+function dateField(id,label,v){return`<label class="mut">${label}<input class="add" id="${id}" value="${dv(v)}" ${S.persian?'inputmode="numeric" placeholder="like ${S.kurdish?2726:1405}/10/15"':'type="date"'}></label>`}
+function readDate(id){const v=$(id).value.trim().replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));if(!v)return'';
+ if(!S.persian)return v;const q=v.match(/^(\d{4})\D(\d{1,2})\D(\d{1,2})$/);return q?fromIran(+q[1]-(S.kurdish?KY:0),+q[2],+q[3]):''}
+
+/* ---------- fires ---------- */
+/* 20 ember stages; the last one only when everything is done */
+const stageOf=p=>p>=1?20:Math.max(1,Math.min(19,Math.ceil(p*20-1e-9)));
+const colour=p=>FIRE[stageOf(p)-1];
+const OUTER='M12.3 1.2C13 4.6 15.4 6.3 17.2 8.5 19.1 10.7 20.3 12.9 20.3 15.3 20.3 19.9 16.6 23 12 23S3.700 19.9 3.700 15.3C3.700 12.7 4.900 10.6 6.7 9 6.700 11 7.500 12.4 8.900 13 8.200 8.7 9.800 4.4 12.3 1.2Z';
+const MIDDLE='M12.6 9.2C13.2 11.6 16.9 13.3 16.9 17 16.9 20 14.7 21.9 12 21.9S7.100 20 7.100 17.2C7.100 15.3 8.100 13.9 9.300 13 9.400 14.3 10.1 15.1 11 15.4 10.6 12.9 11.3 10.8 12.6 9.200Z';
+const CORE='M12.200 14.800C12.700 16.400 14.700 17.3 14.700 19.2 14.700 20.700 13.500 21.6 12 21.6S9.300 20.700 9.300 19.3C9.300 17.6 11.300 16.6 12.200 14.800Z';
+function flameSvg(c,s,t,big){const glow=c=='#351044'?'#B469E0':c;return`<svg class="ember${big?' live':''}" width="${s}" height="${s}" viewBox="0 0 24 24" role="img" aria-label="${esc(t)}" style="filter:drop-shadow(0 0 ${Math.max(1.5,s/11)}px ${glow})"><path class="o" fill="${c}" stroke="${c=='#351044'?glow:'var(--mut)'}" stroke-opacity="${c=='#351044'?1:.45}" stroke-width=".8" d="${OUTER}"/><path class="mi" fill="#fff" opacity=".28" d="${MIDDLE}"/><path class="co" fill="#FFF6D6" opacity=".8" d="${CORE}"/></svg>`}
+const MOONS=['New moon','Thin crescent','Crescent','Half moon','More than half','Mostly full','Almost full','Full moon'];
+const moonStage=p=>p<=0?0:p>=1?7:p<=.2?1:p<=.4?2:p<=.55?3:p<=.7?4:p<=.85?5:6;
+function moonSvg(p,s,t){const n=moonStage(p),f=[0,.13,.3,.5,.65,.78,.9,1][n];return`<svg width="${s}" height="${s}" viewBox="0 0 24 24" role="img" aria-label="${esc(t||tr(MOONS[n]))}" style="filter:drop-shadow(0 0 ${2+f*5}px rgba(255,222,140,${f*.9}))"><circle cx="12" cy="12" r="10" fill="#2b2f45" stroke="var(--mut)" stroke-width=".7"/>${f==1?'<circle cx="12" cy="12" r="10" fill="#FFE39A"/>':f?`<path fill="#FFE39A" d="M12 2A10 10 0 0 1 12 22A${Math.abs(1-2*f)*10} 10 0 0 ${f>.5?1:0} 12 2Z"/>`:''}<g fill="#000" opacity=".09"><circle cx="9" cy="8.5" r="2.2"/><circle cx="15.5" cy="13" r="1.7"/><circle cx="10" cy="16.5" r="1.3"/></g></svg>`}
+const SAY=['The first spark; your progress has begun.','You’re starting to build momentum.','Your consistency is becoming noticeable.','A strong start to the week.','You’re moving beyond the starting point.','Your efforts are adding up.','You’re building a steady rhythm.','A productive week is taking shape.','You’re making solid progress.','Your consistency is paying off.','You’re approaching your weekly goal.','You’ve made considerable progress.','You’re entering the highest stages.','Your week is going exceptionally well.','You’re very close to your goal.','An outstanding week so far.','You’ve reached an impressive level.','Your weekly achievement is remarkable.','You’re almost at full completion.','A perfect week; every goal completed.'];
+function weekPic(p){const pic=S.moon?moonSvg(p,54):p>0?flameSvg(colour(p),54,tr('This week'),true):`<svg width="54" height="54" viewBox="0 0 24 24"><path fill="none" stroke="var(--mut)" stroke-width="1" d="${OUTER}"/></svg>`;
+ return`<div class="weekpic">${pic}<div>${S.moon?`<b>${MOONS[moonStage(p)]}</b><br>`:''}<span class="mut">${p>0?(S.moon&&stageOf(p)==1?'The first light; your progress has begun.':SAY[stageOf(p)-1]):'Nothing lit yet this week.'}</span></div></div>`}
+function fires(k,[a,b,c]){return lists(k).map((l,n)=>{const r=ratio(k,l.id);if(!r.n)return'';const size=n==0?a:n==1?b:c,label=`${lname(l,k)}: ${r.n} of ${r.all}`;return S.moon?moonSvg(r.p,size,label):flameSvg(colour(r.p),size,label,a>=30)}).join('')}
+
+/* ---------- languages: only the app's own wording is translated, never what the user typed ---------- */
+const LANGS={en:'English',fa:'فارسی',ru:'Русский',fr:'Français',ku:'Kurdî (Kurmancî)',ckb:'کوردی (سۆرانی)'};
+const ORDER=['fa','ru','fr','ku','ckb'];
+const W=s=>s.split(',');
+const DAYS={en:[W('Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday'),W('Sun,Mon,Tue,Wed,Thu,Fri,Sat')],
+fa:[W('یکشنبه,دوشنبه,سه‌شنبه,چهارشنبه,پنجشنبه,جمعه,شنبه'),W('ی,د,س,چ,پ,ج,ش')],
+ru:[W('Воскресенье,Понедельник,Вторник,Среда,Четверг,Пятница,Суббота'),W('Вс,Пн,Вт,Ср,Чт,Пт,Сб')],
+fr:[W('Dimanche,Lundi,Mardi,Mercredi,Jeudi,Vendredi,Samedi'),W('Dim,Lun,Mar,Mer,Jeu,Ven,Sam')],
+ku:[W('Yekşem,Duşem,Sêşem,Çarşem,Pêncşem,În,Şemî'),W('Yek,Du,Sê,Çar,Pên,În,Şem')],
+ckb:[W('یەکشەممە,دووشەممە,سێشەممە,چوارشەممە,پێنجشەممە,هەینی,شەممە'),W('١ش,٢ش,٣ش,٤ش,٥ش,هە,شە')]};
+const GM={en:W('January,February,March,April,May,June,July,August,September,October,November,December'),
+fa:W('ژانویه,فوریه,مارس,آوریل,مه,ژوئن,ژوئیه,اوت,سپتامبر,اکتبر,نوامبر,دسامبر'),
+ru:W('Январь,Февраль,Март,Апрель,Май,Июнь,Июль,Август,Сентябрь,Октябрь,Ноябрь,Декабрь'),
+fr:W('janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre'),
+ku:W('Çile,Sibat,Adar,Nîsan,Gulan,Hezîran,Tîrmeh,Tebax,Îlon,Cotmeh,Mijdar,Kanûn'),
+ckb:W('کانوونی دووەم,شوبات,ئازار,نیسان,ئایار,حوزەیران,تەممووز,ئاب,ئەیلوول,تشرینی یەکەم,تشرینی دووەم,کانوونی یەکەم')};
+const IM={fa:W('فروردین,اردیبهشت,خرداد,تیر,مرداد,شهریور,مهر,آبان,آذر,دی,بهمن,اسفند'),
+ru:W('Фарвардин,Ордибехешт,Хордад,Тир,Мордад,Шахривар,Мехр,Абан,Азар,Дей,Бахман,Эсфанд'),
+ckb:W('فەروەردین,ئوردیبەهەشت,خورداد,تیر,مورداد,شەهریوەر,مێهر,ئابان,ئازەر,دەی,بەهمەن,ئەسفەند')};
+const KMS={fa:W('خاکه‌لیوه,گولان,جوزه‌ردان,پووشپه‌ر,گه‌لاویژ,خه‌رمانان,ره‌زبه‌ر,گه‌لاریزان,سه‌رماوه‌ز,به‌فرانبار,ریبه‌ندان,ره‌شه‌مه'),
+ru:W('Хакелева,Гулан,Джозердан,Пушпер,Гелавеж,Хэрманан,Резбер,Гелярезан,Сермавез,Бефранбар,Ребендан,Решеме'),
+ckb:W('خاکەلێوە,گوڵان,جۆزەردان,پووشپەڕ,گەلاوێژ,خەرمانان,ڕەزبەر,گەڵاڕێزان,سەرماوەز,بەفرانبار,ڕێبەندان,ڕەشەمێ')};
+const lang=()=>LANGS[S.lang]?S.lang:'en';
+const dn=n=>DAYS[lang()][0][n],ds=n=>DAYS[lang()][1][n];
+const DICT=`
+Today|امروز|Сегодня|Aujourd’hui|Îro|ئەمڕۆ
+Week|هفته|Неделя|Semaine|Hefte|هەفتە
+Calendar|تقویم|Календарь|Calendrier|Salname|ساڵنامە
+Classes|کلاس‌ها|Занятия|Cours|Ders|وانەکان
+More|بیشتر|Ещё|Plus|Zêdetir|زیاتر
+How it works|راهنما|Как это работает|Mode d’emploi|Çawa dixebite|چۆن کار دەکات
+Toggle dark mode|تغییر تم|Сменить тему|Changer de thème|Temayê biguherîne|گۆڕینی ڕووکار
+Language|زبان|Язык|Langue|Ziman|زمان
+No fire yet|هنوز آتشی نیست|Огня пока нет|Pas encore de flamme|Hîn agir tune|هێشتا ئاگر نییە
+streak|زنجیره|серия|série|rêz|زنجیرە
+Day complete|روز کامل شد|День выполнен|Journée terminée|Roj temam bû|ڕۆژەکە تەواو بوو
+Paused:|متوقف:|Пауза:|En pause :|Rawestandî:|وەستاو:
+Plan:|برنامه:|План:|Plan :|Plan:|پلان:
+No backup in over a week.|بیش از یک هفته است پشتیبان نگرفته‌اید.|Больше недели без резервной копии.|Aucune sauvegarde depuis plus d’une semaine.|Zêdetirî hefteyekê paşgir nehatiye girtin.|زیاتر لە هەفتەیەکە پاشەکەوتت نەکردووە.
+Back up|پشتیبان‌گیری|Сохранить копию|Sauvegarder|Paşgir bigire|پاشەکەوت بکە
+Survival|حالت فشرده|Минимум|Survie|Kêmtirîn|کەمترین
+Shield|سپر|Щит|Bouclier|Mertal|قەڵغان
+Sick / travel|بیماری / سفر|Болезнь / поездка|Malade / voyage|Nexweşî / rêwîtî|نەخۆشی / گەشت
+Focus|تمرکز|Фокус|Concentration|Baldarî|سەرنج
+Day plan|برنامهٔ روز|План дня|Plan du jour|Plana rojê|پلانی ڕۆژ
+Edit|ویرایش|Изменить|Modifier|Biguherîne|دەستکاری
+Back to today|برگشت به امروز|К сегодняшнему дню|Retour à aujourd’hui|Vegere îro|گەڕانەوە بۆ ئەمڕۆ
+Survival: only Survival tasks are needed. Set them in ⚙.|حالت فشرده: فقط کارهای این حالت لازم‌اند. در ⚙ تنظیم کنید.|Минимум: нужны только отмеченные задачи. Отметьте их в ⚙.|Survie : seules les tâches marquées comptent. Réglez-les dans ⚙.|Kêmtirîn: tenê karên nîşankirî pêwîst in. Di ⚙ de diyar bike.|کەمترین: تەنها کارە دیاریکراوەکان پێویستن. لە ⚙ دیارییان بکە.
+Skipped yesterday:|دیروز انجام نشد:|Вчера пропущено:|Sauté hier :|Duh nehat kirin:|دوێنێ نەکرا:
+Skipped the day before:|روز قبل انجام نشد:|Пропущено днём раньше:|Sauté la veille :|Roja berê nehat kirin:|ڕۆژی پێشتر نەکرا:
+Pin|سنجاق|Закрепить|Épingler|Asê bike|هەڵواسین
+Unpin|برداشتن سنجاق|Открепить|Détacher|Asêkirinê rake|لابردنی هەڵواسین
+Priority today {}|اولویت امروز {}|Приоритет сегодня {}|Priorité du jour {}|Pêşîniya îro {}|پێشینەی ئەمڕۆ {}
+All today {}|همهٔ امروز {}|Всего сегодня {}|Total du jour {}|Hemû îro {}|هەموو ئەمڕۆ {}
+All this week {}|همهٔ این هفته {}|Всего за неделю {}|Total de la semaine {}|Hemû vê hefteyê {}|هەموو ئەم هەفتەیە {}
+Today {}|امروز {}|Сегодня {}|Aujourd’hui {}|Îro {}|ئەمڕۆ {}
+Week {}|هفته {}|Неделя {}|Semaine {}|Hefte {}|هەفتە {}
+Energy|انرژی|Энергия|Énergie|Enerjî|وزە
+Low|کم|Низкая|Faible|Kêm|کەم
+Medium|متوسط|Средняя|Moyenne|Navîn|مامناوەند
+High|زیاد|Высокая|Élevée|Zêde|بەرز
+Note for the day|یادداشت روز|Заметка дня|Note du jour|Nîşeya rojê|تێبینی ڕۆژ
+this day only|فقط همین روز|только этот день|ce jour seulement|tenê vê rojê|تەنها ئەم ڕۆژە
+{} times this week|{} بار در این هفته|{} раз на этой неделе|{} fois cette semaine|{} car vê hefteyê|{} جار لەم هەفتەیە
+{} this week|{} در این هفته|{} за неделю|{} cette semaine|{} vê hefteyê|{} لەم هەفتەیە
+goal {}|هدف {}|цель {}|objectif {}|armanc {}|ئامانج {}
+Done =|معیار انجام =|Выполнено =|Fait =|Qediya =|تەواو =
+Now at|الان در|Сейчас на|Actuellement à|Niha li|ئێستا لە
+Settings|تنظیمات|Настройки|Réglages|Mîheng|ڕێکخستن
+Drag to reorder, or use arrow keys|برای جابه‌جایی بکشید یا از کلیدهای جهت استفاده کنید|Перетащите или используйте стрелки|Glissez ou utilisez les flèches|Bikişîne an tîrên klavyeyê bi kar bîne|ڕایبکێشە یان کلیلی تیر بەکاربێنە
+Drag {}, or use arrow keys|{} را بکشید یا از کلیدهای جهت استفاده کنید|Перетащите {} или используйте стрелки|Glissez {} ou utilisez les flèches|{} bikişîne an tîran bi kar bîne|{} ڕابکێشە یان تیر بەکاربێنە
+Name|نام|Название|Nom|Nav|ناو
+Apply a new name to|نام جدید برای|Новое название для|Appliquer le nouveau nom à|Navê nû ji bo|ناوی نوێ بۆ
+This day only|فقط همین روز|Только этот день|Ce jour seulement|Tenê vê rojê|تەنها ئەم ڕۆژە
+This day onward|از این روز به بعد|С этого дня|À partir de ce jour|Ji vê rojê û pê ve|لەم ڕۆژە بەدواوە
+Whole history|کل تاریخچه|Вся история|Tout l’historique|Hemû dîrok|هەموو مێژوو
+Note for this day, shown in ( )|یادداشت همین روز، در ( )|Заметка на этот день, в ( )|Note du jour, entre ( )|Nîşeya vê rojê, di ( ) de|تێبینی ئەم ڕۆژە، لە ( )
+What counts as done (every day)|چه چیزی انجام‌شده حساب می‌شود (هر روز)|Что считать выполненным (каждый день)|Ce qui compte comme fait (chaque jour)|Çi wek qediyayî tê hesibandin (her roj)|چی بە تەواوبوو دادەنرێت (هەموو ڕۆژ)
+Different for this day|متفاوت برای همین روز|Иначе только в этот день|Différent pour ce jour|Ji bo vê rojê cuda|جیاواز بۆ ئەم ڕۆژە
+List|فهرست|Список|Liste|Lîste|لیست
+Type|نوع|Тип|Type|Cure|جۆر
+Checkbox|تیک‌زدنی|Галочка|Case à cocher|Qutiya nîşankirinê|چوارگۆشەی نیشان
+Counter (+1)|شمارنده (+۱)|Счётчик (+1)|Compteur (+1)|Hejmarker (+1)|ژمێرەر (+1)
+Minutes (+5)|دقیقه (+۵)|Минуты (+5)|Minutes (+5)|Deqe (+5)|خولەک (+5)
+Usual time of day|زمان معمول|Обычное время дня|Moment habituel|Dema asayî|کاتی ئاسایی
+Daily goal|هدف روزانه|Цель на день|Objectif quotidien|Armanca rojane|ئامانجی ڕۆژانە
+Track a number (page, chapter)|ثبت عدد (صفحه، فصل)|Отслеживать число (страница, глава)|Suivre un numéro (page, chapitre)|Hejmarekê bişopîne (rûpel, beş)|ژمارەیەک تۆمار بکە (لاپەڕە، بەش)
+Current number|عدد فعلی|Текущее число|Numéro actuel|Hejmara niha|ژمارەی ئێستا
+Finish at (0 = no end)|پایان در (۰ = بدون پایان)|Конец (0 = без конца)|Fin à (0 = sans fin)|Dawî (0 = bê dawî)|کۆتایی (0 = بێ کۆتایی)
+Weekly goal, total (0 = daily task)|هدف هفتگی، مجموع (۰ = روزانه)|Цель на неделю (0 = каждый день)|Objectif hebdo, total (0 = quotidien)|Armanca heftane (0 = rojane)|ئامانجی هەفتانە (0 = ڕۆژانە)
+How often|هر چند وقت|Как часто|Fréquence|Çend caran|چەند جار
+Every day|هر روز|Каждый день|Chaque jour|Her roj|هەموو ڕۆژ
+1 time a week|۱ بار در هفته|1 раз в неделю|1 fois par semaine|Heftê carekê|هەفتەی جارێک
+{} times a week|{} بار در هفته|{} раз в неделю|{} fois par semaine|Heftê {} car|هەفتەی {} جار
+Only this day|فقط همین روز|Только в этот день|Seulement ce jour|Tenê vê rojê|تەنها ئەم ڕۆژە
+Show on (none selected = every day)|نمایش در (هیچ‌کدام = هر روز)|Показывать (ничего = каждый день)|Afficher le (aucun = chaque jour)|Nîşan bide (tune = her roj)|پیشاندان لە (هیچ = هەموو ڕۆژ)
+Tags (up to five)|برچسب‌ها (حداکثر ۵)|Метки (до пяти)|Étiquettes (5 max.)|Etîket (herî zêde 5)|تاگەکان (تا 5)
+Revision for exam|مرور برای امتحان|Повторение к экзамену|Révision pour l’examen|Dubarekirin ji bo ezmûnê|پێداچوونەوە بۆ تاقیکردنەوە
+None|هیچ|Нет|Aucun|Tune|هیچ
+Needed in Survival mode|لازم در حالت فشرده|Нужно в режиме минимума|Requis en mode survie|Di moda kêmtirîn de pêwîst|پێویستە لە دۆخی کەمترین
+Save|ذخیره|Сохранить|Enregistrer|Tomar bike|پاشەکەوت
+Pin for next day|سنجاق برای روز بعد|Закрепить на завтра|Épingler pour le lendemain|Ji bo roja din asê bike|هەڵواسین بۆ ڕۆژی دواتر
+Remove this day only|حذف فقط برای همین روز|Убрать только в этот день|Retirer ce jour seulement|Tenê vê rojê rake|تەنها لەم ڕۆژە لایبە
+Remove from now on|حذف از این به بعد|Убрать с этого дня|Retirer désormais|Ji niha û pê ve rake|لەمەودوا لایبە
+Pause|توقف موقت|Приостановить|Suspendre|Rawestîne|وەستاندن
+Resume|ادامه|Возобновить|Reprendre|Bidomîne|بەردەوامبوون
+Paused|متوقف‌شده‌ها|Приостановленные|En pause|Rawestandî|وەستاوەکان
+Restore this day's removed tasks|برگرداندن کارهای حذف‌شدهٔ این روز|Вернуть убранные задачи дня|Restaurer les tâches retirées ce jour|Karên rakirî yên vê rojê vegerîne|گەڕاندنەوەی کارە لابراوەکانی ئەم ڕۆژە
+Rename list|تغییر نام فهرست|Переименовать список|Renommer la liste|Navê lîsteyê biguherîne|گۆڕینی ناوی لیست
+Delete list|حذف فهرست|Удалить список|Supprimer la liste|Lîsteyê jê bibe|سڕینەوەی لیست
+New list|فهرست جدید|Новый список|Nouvelle liste|Lîsteya nû|لیستی نوێ
+Add task|افزودن کار|Добавить задачу|Ajouter une tâche|Kar zêde bike|زیادکردنی کار
+Add to:|افزودن به:|Добавить в:|Ajouter à :|Zêde bike nav:|زیادکردن بۆ:
+Add exam or deadline|افزودن امتحان یا مهلت|Добавить экзамен или срок|Ajouter un examen ou une échéance|Ezmûn an mohlet zêde bike|زیادکردنی تاقیکردنەوە یان وادە
+Date|تاریخ|Дата|Date|Dîrok|بەروار
+like {}|مثلاً {}|например {}|ex. {}|wek {}|وەک {}
+Add countdown|افزودن شمارش معکوس|Добавить отсчёт|Ajouter le compte à rebours|Jimartina paşve zêde bike|زیادکردنی ژماردنی پێچەوانە
+{} revision done|{} مرور انجام شد|повторений: {}|{} révision(s) faite(s)|{} dubarekirin hat kirin|{} پێداچوونەوە کرا
+{} days|{} روز|{} дн.|{} jours|{} roj|{} ڕۆژ
+Tomorrow|فردا|Завтра|Demain|Sibê|سبەی
+Past|گذشته|Прошло|Passé|Derbas bû|تێپەڕی
+Delete exam|حذف امتحان|Удалить экзамен|Supprimer l’examen|Ezmûnê jê bibe|سڕینەوەی تاقیکردنەوە
+Class|کلاس|Занятие|Cours|Ders|وانە
+this week only|فقط این هفته|только на этой неделе|cette semaine seulement|tenê vê hefteyê|تەنها ئەم هەفتەیە
+changed this week|تغییر در این هفته|изменено на этой неделе|modifié cette semaine|vê hefteyê hat guhertin|ئەم هەفتەیە گۆڕاوە
+Time not set|زمان مشخص نیست|Время не указано|Heure non définie|Dem nediyar e|کات دیاری نەکراوە
+Change {}|تغییر {}|Изменить {}|Modifier {}|{} biguherîne|گۆڕینی {}
+Class name|نام کلاس|Название занятия|Nom du cours|Navê dersê|ناوی وانە
+Room|اتاق|Аудитория|Salle|Ode|ژوور
+Room (optional)|اتاق (اختیاری)|Аудитория (необязательно)|Salle (facultatif)|Ode (ne mecbûrî)|ژوور (ئارەزوومەندانە)
+Time of day|بازهٔ زمانی|Время дня|Moment de la journée|Dema rojê|کاتی ڕۆژ
+Any time|هر زمان|В любое время|N’importe quand|Her dem|هەر کاتێک
+Starts (optional)|شروع (اختیاری)|Начало (необязательно)|Début (facultatif)|Destpêk (ne mecbûrî)|دەستپێک (ئارەزوومەندانە)
+Ends (optional)|پایان (اختیاری)|Конец (необязательно)|Fin (facultatif)|Dawî (ne mecbûrî)|کۆتایی (ئارەزوومەندانە)
+Class starts on (empty = all past weeks)|شروع کلاس (خالی = همهٔ هفته‌های گذشته)|Начало курса (пусто = все прошлые недели)|Début du cours (vide = toutes les semaines passées)|Destpêka dersê (vala = hemû hefteyên borî)|دەستپێکی وانە (بەتاڵ = هەموو هەفتەکانی پێشوو)
+Last day (empty = no end)|آخرین روز (خالی = بدون پایان)|Последний день (пусто = без конца)|Dernier jour (vide = sans fin)|Roja dawî (vala = bê dawî)|دوا ڕۆژ (بەتاڵ = بێ کۆتایی)
+Apply to|اعمال برای|Применить к|Appliquer à|Ji bo|جێبەجێکردن بۆ
+This week and all later weeks|این هفته و همهٔ هفته‌های بعد|Эта и все следующие недели|Cette semaine et les suivantes|Ev hefte û hemû yên paşê|ئەم هەفتەیە و دواتر
+This week only|فقط این هفته|Только эта неделя|Cette semaine seulement|Tenê ev hefte|تەنها ئەم هەفتەیە
+Delete class|حذف کلاس|Удалить занятие|Supprimer le cours|Dersê jê bibe|سڕینەوەی وانە
+No class this week|این هفته کلاس نیست|На этой неделе занятия нет|Pas de cours cette semaine|Vê hefteyê ders tune|ئەم هەفتەیە وانە نییە
+Delete from this week on|حذف از این هفته به بعد|Удалить с этой недели|Supprimer à partir de cette semaine|Ji vê hefteyê pê ve jê bibe|لەم هەفتەیەوە بیسڕەوە
+Arrange|چیدن|Расставить|Organiser|Rêz bike|ڕێکخستن
+Done arranging|پایان چیدن|Готово|Terminé|Rêzkirin qediya|ڕێکخستن تەواو
+Drag ⠿ to put things in a time block. This changes this day only.|با کشیدن ⠿ موارد را در بازه‌ها بگذارید. فقط همین روز تغییر می‌کند.|Перетащите ⠿ в нужный блок. Меняется только этот день.|Glissez ⠿ dans un créneau. Seul ce jour change.|⠿ bikişîne nav beşa demê. Tenê ev roj diguhere.|⠿ ڕابکێشە ناو بەشی کات. تەنها ئەم ڕۆژە دەگۆڕێت.
+Drop here|اینجا رها کنید|Перетащите сюда|Déposer ici|Li vir deyne|لێرە دایبنێ
+Morning|صبح|Утро|Matin|Sibeh|بەیانی
+Afternoon|بعدازظهر|День|Après-midi|Piştî nîvro|دوای نیوەڕۆ
+After class|بعد از کلاس|После занятий|Après les cours|Piştî dersê|دوای وانە
+Evening|عصر|Вечер|Soir|Êvar|ئێوارە
+Weekend|آخر هفته|Выходные|Week-end|Dawiya hefteyê|کۆتایی هەفتە
+This week so far|این هفته تا اینجا|Эта неделя пока|Cette semaine jusqu’ici|Vê hefteyê heta niha|ئەم هەفتەیە تا ئێستا
+Tasks done|کارهای انجام‌شده|Выполнено задач|Tâches faites|Karên qediyayî|کاری تەواوکراو
+same days last week: {}|همین روزهای هفتهٔ قبل: {}|те же дни прошлой недели: {}|mêmes jours la semaine passée : {}|heman rojên hefteya borî: {}|هەمان ڕۆژانی هەفتەی پێشوو: {}
+Fire days|روزهای آتش|Дни с огнём|Jours avec flamme|Rojên agir|ڕۆژانی ئاگر
+Most done:|بیشترین انجام:|Чаще всего:|Le plus fait :|Herî zêde hat kirin:|زۆرترین کراو:
+Skipped most:|بیشترین جاافتاده:|Чаще пропущено:|Le plus sauté :|Herî zêde hat hiştin:|زۆرترین بەجێهێڵراو:
+Quiet this week:|این هفته بی‌خبر:|Тихо на этой неделе:|Délaissé cette semaine :|Vê hefteyê bêdeng:|ئەم هەفتەیە بێدەنگ:
+Last 7 days|۷ روز اخیر|Последние 7 дней|7 derniers jours|7 rojên dawî|7 ڕۆژی ڕابردوو
+Tap a day to open it.|برای باز کردن، روز را لمس کنید.|Нажмите на день, чтобы открыть.|Touchez un jour pour l’ouvrir.|Ji bo vekirinê li rojekê bixe.|بۆ کردنەوە دەست لە ڕۆژێک بدە.
+Fire|آتش|Огонь|Flamme|Agir|ئاگر
+Month|ماه|Месяц|Mois|Meh|مانگ
+Year|سال|Год|Année|Sal|ساڵ
+Gregorian|میلادی|Григорианский|Grégorien|Mîladî|زایینی
+Iranian|ایرانی|Иранский|Iranien|Îranî|ئێرانی
+Kurdish|کردی|Курдский|Kurde|Kurdî|کوردی
+Previous|قبلی|Назад|Précédent|Berê|پێشوو
+Next|بعدی|Вперёд|Suivant|Pêş|دواتر
+Fire days this year: {}|روزهای آتش امسال: {}|Дней с огнём в этом году: {}|Jours avec flamme cette année : {}|Rojên agir îsal: {}|ڕۆژانی ئاگر ئەمساڵ: {}
+{} fire days|{} روز آتش|дней с огнём: {}|{} jours avec flamme|{} rojên agir|{} ڕۆژی ئاگر
+{} complete|{} کامل|выполнено: {}|{} complets|{} temam|{} تەواو
+Large ember = first list, medium = second, small = others. Pink → coral → gold → red → purple (all done). 🛡 shield, ⏸ sick or travel. Tap a day to open it.|شعلهٔ بزرگ = فهرست اول، متوسط = دوم، کوچک = بقیه. سفید → صورتی → قرمز → بنفش (همه انجام شد). 🛡 سپر، ⏸ بیماری یا سفر. برای باز کردن، روز را لمس کنید.|Большой огонёк — первый список, средний — второй, малые — остальные. Белый → розовый → красный → фиолетовый (всё готово). 🛡 щит, ⏸ болезнь или поездка. Нажмите на день.|Grande flamme = 1re liste, moyenne = 2e, petites = autres. Blanc → rose → rouge → violet (tout fait). 🛡 bouclier, ⏸ maladie ou voyage. Touchez un jour.|Agirê mezin = lîsteya yekem, navîn = ya duyem, biçûk = yên din. Spî → pembe → sor → mor (hemû qediya). 🛡 mertal, ⏸ nexweşî an rêwîtî. Li rojekê bixe.|ئاگری گەورە = لیستی یەکەم، مامناوەند = دووەم، بچووک = ئەوانی تر. سپی → پەمەیی → سوور → مۆر (هەمووی کرا). 🛡 قەڵغان، ⏸ نەخۆشی یان گەشت. دەست لە ڕۆژێک بدە.
+Previous week|هفتهٔ قبل|Прошлая неделя|Semaine précédente|Hefteya berê|هەفتەی پێشوو
+Next week|هفتهٔ بعد|Следующая неделя|Semaine suivante|Hefteya pêş|هەفتەی داهاتوو
+This week|این هفته|Эта неделя|Cette semaine|Ev hefte|ئەم هەفتەیە
+No classes in this week.|در این هفته کلاسی نیست.|На этой неделе занятий нет.|Aucun cours cette semaine.|Vê hefteyê ders tune.|لەم هەفتەیەدا وانە نییە.
+No class:|کلاس نیست:|Нет занятия:|Pas de cours :|Ders tune:|وانە نییە:
+All tasks|همهٔ کارها|Все задачи|Toutes les tâches|Hemû kar|هەموو کارەکان
+One day|یک روز|Один день|Un seul jour|Rojek|یەک ڕۆژ
+Hidden for now|فعلاً پنهان|Пока скрыто|Masquées pour l’instant|Niha veşartî|ئێستا شاراوە
+Hide|پنهان کردن|Скрыть|Masquer|Veşêre|شاردنەوە
+Show again|دوباره نشان بده|Показать снова|Réafficher|Dîsa nîşan bide|دووبارە پیشانی بدە
+Only on {}|فقط در {}|Только {}|Seulement le {}|Tenê di {}|تەنها لە {}
+All weeks, past too|همهٔ هفته‌ها، حتی گذشته|Все недели, и прошлые|Toutes les semaines, passées aussi|Hemû hefte, yên borî jî|هەموو هەفتەکان، ڕابردووش
+Or move only this one to a date (optional)|یا فقط همین یکی را به تاریخی ببرید (اختیاری)|Или перенести только это на дату (необязательно)|Ou déplacer seulement celui-ci à une date (facultatif)|An tenê vê yekê bibe dîrokekê (ne mecbûrî)|یان تەنها ئەمە بگوازەرەوە بۆ بەروارێک (ئارەزوومەندانە)
+Delete class completely|حذف کامل کلاس|Удалить занятие полностью|Supprimer le cours définitivement|Dersê bi temamî jê bibe|سڕینەوەی تەواوی وانە
+Delete this class completely, from all weeks, past and future?|این کلاس کاملاً از همهٔ هفته‌ها، گذشته و آینده، حذف شود؟|Удалить занятие полностью, из всех прошлых и будущих недель?|Supprimer ce cours de toutes les semaines, passées et futures ?|Ev ders ji hemû hefteyan, borî û pêş, were jêbirin?|ئەم وانەیە بە تەواوی لە هەموو هەفتەکان بسڕدرێتەوە؟
+Moved:|جابه‌جا شد:|Перенесено:|Déplacé :|Hat veguhastin:|گوازرایەوە:
+Only while there is work (like homework)|فقط وقتی کاری هست (مثل تکلیف)|Только когда есть работа (например, домашка)|Seulement quand il y a du travail (ex. devoirs)|Tenê dema kar hebe (wek spartekan)|تەنها کاتێک کار هەبێت (وەک ئەرکی ماڵەوە)
+Starts on (empty = all past days)|شروع از (خالی = همهٔ روزهای گذشته)|Начало (пусто = все прошлые дни)|Début (vide = tous les jours passés)|Destpêk (vala = hemû rojên borî)|دەستپێک (بەتاڵ = هەموو ڕۆژانی ڕابردوو)
+Nothing today|امروز کاری نیست|Сегодня нечего|Rien aujourd’hui|Îro tiştek tune|ئەمڕۆ هیچ نییە
+All finished|کلاً تمام شد|Всё закончено|Tout terminé|Hemû qediya|هەمووی تەواو بوو
+Undo|برگرداندن|Отменить|Annuler|Betal bike|گەڕانەوە
+Nothing to do today:|امروز کاری ندارد:|Сегодня нечего делать:|Rien à faire aujourd’hui :|Îro kar tune:|ئەمڕۆ کاری نییە:
+Finished|تمام‌شده‌ها|Законченные|Terminées|Qediyayî|تەواوبووەکان
+Start again|دوباره شروع کن|Начать снова|Reprendre à nouveau|Dîsa dest pê bike|دووبارە دەستپێبکە
+All finished? It stays in your history and stops showing from tomorrow.|کلاً تمام شد؟ در تاریخچه می‌ماند و از فردا نشان داده نمی‌شود.|Всё закончено? Останется в истории и с завтра не будет показываться.|Tout terminé ? La tâche reste dans l’historique et disparaît dès demain.|Hemû qediya? Di dîrokê de dimîne û ji sibê ve nayê nîşandan.|هەمووی تەواو بوو؟ لە مێژوودا دەمێنێتەوە و لە سبەینێوە دەرناکەوێت.
+Remove this task from every day before this date? Its past ticks are deleted.|این کار از همهٔ روزهای پیش از این تاریخ حذف شود؟ تیک‌های گذشتهٔ آن پاک می‌شوند.|Убрать задачу из всех дней до этой даты? Прошлые отметки будут удалены.|Retirer cette tâche de tous les jours avant cette date ? Ses anciennes coches sont supprimées.|Ev kar ji hemû rojên berî vê dîrokê were rakirin? Nîşanên wê yên borî tên jêbirin.|ئەم کارە لە هەموو ڕۆژانی پێش ئەم بەروارە لاببرێت؟ نیشانە کۆنەکانی دەسڕێنەوە.
+This task is not on this day, so a day note shows only if you add the task to this day. Use One day to pick another day.|این کار در این روز نیست؛ یادداشت روز فقط وقتی دیده می‌شود که کار در این روز باشد. برای روز دیگر «یک روز» را بزنید.|Этой задачи нет в этот день, поэтому заметка дня не будет видна. Выберите другой день в «Один день».|Cette tâche n’est pas prévue ce jour : la note du jour ne sera pas visible. Choisissez un autre jour avec « Un seul jour ».|Ev kar ne li vê rojê ye, loma nîşeya rojê xuya nake. Bi «Rojek» rojeke din hilbijêre.|ئەم کارە لەم ڕۆژەدا نییە، بۆیە تێبینی ڕۆژ دەرناکەوێت. بە «یەک ڕۆژ» ڕۆژێکی تر هەڵبژێرە.
+Delete|حذف|Удаление|Supprimer|Jêbirin|سڕینەوە
+Remove all days before this one|حذف از همهٔ روزهای پیش از این|Убрать из всех дней до этого|Retirer de tous les jours précédents|Ji hemû rojên berî vê rake|لە هەموو ڕۆژانی پێشتر لایبە
+Delete task completely|حذف کامل کار|Удалить задачу полностью|Supprimer la tâche définitivement|Karî bi temamî jê bibe|سڕینەوەی تەواوی کار
+Delete this task completely, from all days, with its ticks?|این کار با همهٔ تیک‌هایش از همهٔ روزها حذف شود؟|Удалить задачу из всех дней вместе с отметками?|Supprimer cette tâche de tous les jours, avec ses coches ?|Ev kar ji hemû rojan bi nîşanên xwe ve were jêbirin?|ئەم کارە لە هەموو ڕۆژەکان لەگەڵ نیشانەکانی بسڕدرێتەوە؟
+Are you sure? Confirm once more.|مطمئنید؟ یک بار دیگر تأیید کنید.|Вы уверены? Подтвердите ещё раз.|Vous êtes sûr ? Confirmez encore une fois.|Tu piştrast î? Carek din bipejirîne.|دڵنیایت؟ جارێکی تر پشتڕاستی بکەرەوە.
+Previous versions|نسخه‌های قبلی|Прошлые версии|Versions précédentes|Guhertoyên berê|وەشانەکانی پێشوو
+The newest 100 changes are all kept; older ones keep one in every 10. Each is kept for 14 days. Restoring undoes everything you did after that moment, and you can restore back again.|۱۰۰ تغییر آخر همگی نگه داشته می‌شوند؛ از قدیمی‌ترها یکی از هر ۱۰ تا. هر تغییر ۱۴ روز نگه داشته می‌شود. بازگرداندن، همهٔ کارهای بعد از آن لحظه را لغو می‌کند و می‌توانید دوباره برگردید.|Все 100 последних изменений сохраняются, из старых — каждое 10-е. Каждое изменение хранится 14 дней. Восстановление отменяет всё после этого момента, и его тоже можно отменить.|Les 100 derniers changements sont tous gardés ; avant, un sur 10. Chaque changement est gardé 14 jours. Restaurer annule tout ce qui suit ce moment, et vous pouvez revenir ensuite.|100 guhertinên dawî hemû tên parastin; ji yên kevn ji her 10 yek. Her guhertin 14 rojan tê parastin. Vegerandin her tiştê piştî wê demê betal dike û tu dikarî dîsa vegerî.|١٠٠ گۆڕانکاریی دوایی هەموویان دەمێنن؛ لە کۆنەکان لە هەر ١٠ یەک. هەر گۆڕانکارییەک 14 ڕۆژ دەمێنێتەوە. گەڕاندنەوە هەموو شتێکی دوای ئەو کاتە هەڵدەوەشێنێتەوە و دەتوانیت دووبارە بگەڕێیتەوە.
+Show versions|نمایش نسخه‌ها|Показать версии|Afficher les versions|Guhertoyan nîşan bide|پیشاندانی وەشانەکان
+No versions yet.|هنوز نسخه‌ای نیست.|Версий пока нет.|Aucune version pour l’instant.|Hîn guherto tune.|هێشتا وەشان نییە.
+Now|اکنون|Сейчас|Actuelle|Niha|ئێستا
+Starting point|نقطهٔ شروع|Начальная точка|Point de départ|Destpêk|خاڵی دەستپێک
+Tasks|کارها|Задачи|Tâches|Kar|کارەکان
+Ticks and notes|تیک‌ها و یادداشت‌ها|Отметки и заметки|Coches et notes|Nîşan û nîşe|نیشانە و تێبینی
+Lists|فهرست‌ها|Списки|Listes|Lîste|لیستەکان
+Other|سایر|Другое|Autre|Yên din|ئەوانی تر
+Go back to this version? Every change made after it is undone.|به این نسخه برگردیم؟ همهٔ تغییرات بعد از آن لغو می‌شود.|Вернуться к этой версии? Все изменения после неё отменятся.|Revenir à cette version ? Tous les changements suivants sont annulés.|Vegere vê guhertoyê? Hemû guhertinên piştî wê betal dibin.|بگەڕێینەوە بۆ ئەم وەشانە؟ هەموو گۆڕانکارییەکانی دوای ئەوە هەڵدەوەشێنەوە.
+Restored.|بازگردانده شد.|Восстановлено.|Restauré.|Hat vegerandin.|گەڕێندرایەوە.
+No hours|بدون ساعت|Без часов|Sans horaire|Bê saet|بێ کاتژمێر
+Press Arrange to change the order. ✎ renames a block and keeps everything in it.|برای تغییر ترتیب «چیدن» را بزنید. ✎ نام بازه را تغییر می‌دهد و همه چیزش می‌ماند.|Нажмите «Расставить», чтобы изменить порядок. ✎ переименовывает блок, всё в нём остаётся.|Touchez Organiser pour changer l’ordre. ✎ renomme le créneau en gardant son contenu.|Ji bo guhertina rêzê li «Rêz bike» bixe. ✎ navê beşê diguherîne û tiştên wê dimînin.|بۆ گۆڕینی ڕیز «ڕێکخستن» دابگرە. ✎ ناوی بەشەکە دەگۆڕێت و هەموو شتەکانی دەمێنن.
+Totals|مجموع‌ها|Итоги|Totaux|Berhevok|کۆی گشتی
+All time|کل دوره|За всё время|Depuis le début|Hemû dem|هەموو کات
+{} total|مجموع {}|всего {}|{} au total|bi giştî {}|کۆی {}
+Total adds up every day. Days completed counts the days you reached the goal.|مجموع همهٔ روزها را جمع می‌کند. روزهای تکمیل، روزهایی است که به هدف رسیدید.|«Всего» складывает все дни. «Дней выполнено» — дни, когда цель достигнута.|Le total additionne tous les jours. Les jours réussis sont ceux où l’objectif est atteint.|Berhevok hemû rojan dicivîne. Rojên qediyayî ew in ku tu gihîştî armancê.|کۆ هەموو ڕۆژەکان کۆدەکاتەوە. ڕۆژانی تەواوکراو ئەوانەن کە گەیشتوویتە ئامانج.
+Total:|مجموع:|Всего:|Total :|Bi giştî:|کۆ:
+Days completed:|روزهای تکمیل:|Дней выполнено:|Jours réussis :|Rojên qediyayî:|ڕۆژانی تەواوکراو:
+Save for later|ذخیره برای بعد|Сохранить на потом|Garder pour plus tard|Ji bo paşê tomar bike|پاشەکەوت بۆ دواتر
+Saved plans|برنامه‌های ذخیره‌شده|Сохранённые планы|Plans gardés|Planên tomarkirî|پلانە پاشەکەوتکراوەکان
+Delete saved plan|حذف برنامهٔ ذخیره‌شده|Удалить сохранённый план|Supprimer le plan gardé|Plana tomarkirî jê bibe|سڕینەوەی پلانی پاشەکەوتکراو
+Or use a saved plan|یا از برنامهٔ ذخیره‌شده استفاده کنید|Или взять сохранённый план|Ou utiliser un plan gardé|An planeke tomarkirî bi kar bîne|یان پلانێکی پاشەکەوتکراو بەکاربێنە
+A saved plan has this name. Replace it?|برنامهٔ ذخیره‌شده‌ای با این نام هست. جایگزین شود؟|План с таким названием уже сохранён. Заменить?|Un plan gardé porte ce nom. Le remplacer ?|Planeke tomarkirî bi vî navî heye. Were guhertin?|پلانێکی پاشەکەوتکراو بەم ناوە هەیە. بگۆڕدرێت؟
+Saved. Pick it when you create a new plan.|ذخیره شد. هنگام ساخت برنامهٔ جدید انتخابش کنید.|Сохранено. Выберите при создании нового плана.|Gardé. Choisissez-le en créant un nouveau plan.|Hat tomarkirin. Dema planeke nû çêdikî hilbijêre.|پاشەکەوت کرا. کاتی دروستکردنی پلانی نوێ هەڵیبژێرە.
+Delete this saved plan?|این برنامهٔ ذخیره‌شده حذف شود؟|Удалить этот сохранённый план?|Supprimer ce plan gardé ?|Ev plana tomarkirî were jêbirin?|ئەم پلانە پاشەکەوتکراوە بسڕدرێتەوە؟
+Ember|شعله|Огонёк|Flamme|Pêt|ئاگر
+Weekly picture|تصویر هفتگی|Картинка недели|Image de la semaine|Wêneyê heftane|وێنەی هەفتانە
+Moon|ماه|Луна|Lune|Heyv|مانگ
+New moon|ماه نو|Новолуние|Nouvelle lune|Heyva nû|مانگی نوێ
+Thin crescent|هلال باریک|Тонкий серп|Fin croissant|Hîva zirav|هیلالی باریک
+Crescent|هلال|Серп|Croissant|Hîlal|هیلال
+Half moon|نیمه‌ماه|Половина луны|Demi-lune|Nîvheyv|نیوە مانگ
+More than half|بیش از نیمه|Больше половины|Plus de la moitié|Ji nîvî zêdetir|زیاتر لە نیوە
+Mostly full|بیشتر پر|Почти три четверти и больше|Bien remplie|Piranî tijî|زۆربەی پڕ
+Almost full|تقریباً کامل|Почти полная|Presque pleine|Hema tijî|نزیکەی پڕ
+Full moon|ماه کامل|Полнолуние|Pleine lune|Heyva çardeh|مانگی چواردە
+Nothing lit yet this week.|این هفته هنوز چیزی روشن نشده.|На этой неделе ещё ничего не горит.|Rien d’allumé cette semaine.|Vê hefteyê hîn tiştek pê neketiye.|ئەم هەفتەیە هێشتا هیچ داگیرساو نییە.
+The first spark; your progress has begun.|اولین جرقه؛ پیشرفت شما آغاز شد.|Первая искра: начало положено.|La première étincelle : c’est parti.|Pirîska yekem; pêşketina te dest pê kir.|یەکەم پریشک؛ پێشکەوتنت دەستیپێکرد.
+You’re starting to build momentum.|کم‌کم دارید شتاب می‌گیرید.|Вы набираете темп.|L’élan commence à venir.|Tu dest bi lezgirtinê dikî.|خەریکە خێرایی دەگریت.
+Your consistency is becoming noticeable.|استمرار شما دارد دیده می‌شود.|Ваше постоянство уже заметно.|Votre régularité se remarque.|Domdariya te êdî xuya dibe.|بەردەوامیت دیارە دەبێت.
+A strong start to the week.|شروعی قوی برای هفته.|Сильное начало недели.|Un bon début de semaine.|Destpêkeke xurt ji bo hefteyê.|دەستپێکێکی بەهێز بۆ هەفتە.
+You’re moving beyond the starting point.|از نقطهٔ شروع فاصله گرفته‌اید.|Вы уже далеко от старта.|Vous avez bien quitté le départ.|Tu ji destpêkê derbas dibî.|لە خاڵی دەستپێک تێدەپەڕیت.
+Your efforts are adding up.|تلاش‌هایتان دارد جمع می‌شود.|Ваши усилия складываются.|Vos efforts s’additionnent.|Xebata te kom dibe.|هەوڵەکانت کۆدەبنەوە.
+You’re building a steady rhythm.|دارید ریتمی پایدار می‌سازید.|Вы входите в ровный ритм.|Un rythme régulier s’installe.|Tu rîtmeke domdar ava dikî.|ڕیتمێکی جێگیر دروست دەکەیت.
+A productive week is taking shape.|هفته‌ای پربار دارد شکل می‌گیرد.|Складывается продуктивная неделя.|Une semaine productive se dessine.|Hefteyeke berdar çêdibe.|هەفتەیەکی بەرهەمدار شێوە دەگرێت.
+You’re making solid progress.|پیشرفت خوبی دارید.|Уверенный прогресс.|Vous progressez solidement.|Tu baş pêş dikevî.|پێشکەوتنێکی باشت هەیە.
+Your consistency is paying off.|استمرارتان دارد نتیجه می‌دهد.|Постоянство приносит плоды.|Votre régularité paie.|Domdariya te encam dide.|بەردەوامیت بەرهەم دەدات.
+You’re approaching your weekly goal.|به هدف هفتگی نزدیک می‌شوید.|Вы приближаетесь к цели недели.|Vous approchez de l’objectif hebdo.|Tu nêzîkî armanca heftane dibî.|لە ئامانجی هەفتانە نزیک دەبیتەوە.
+You’ve made considerable progress.|پیشرفت چشمگیری کرده‌اید.|Сделано уже много.|Vous avez bien avancé.|Te gelek pêşketin çêkir.|پێشکەوتنێکی بەرچاوت کردووە.
+You’re entering the highest stages.|وارد بالاترین مراحل می‌شوید.|Начинаются высшие ступени.|Vous entrez dans les plus hauts niveaux.|Tu dikevî astên herî bilind.|دەچیتە بەرزترین قۆناغەکان.
+Your week is going exceptionally well.|هفتهٔ شما عالی پیش می‌رود.|Неделя идёт отлично.|Votre semaine se passe très bien.|Hefteya te pir baş derbas dibe.|هەفتەکەت زۆر باش دەڕوات.
+You’re very close to your goal.|به هدف خیلی نزدیک‌اید.|До цели совсем близко.|Vous êtes tout près du but.|Tu pir nêzîkî armancê yî.|زۆر نزیکی ئامانجیت.
+An outstanding week so far.|تا اینجا هفته‌ای درخشان.|Пока выдающаяся неделя.|Une semaine remarquable jusqu’ici.|Heta niha hefteyeke awarte.|تا ئێستا هەفتەیەکی نایاب.
+You’ve reached an impressive level.|به سطحی تحسین‌برانگیز رسیده‌اید.|Впечатляющий уровень.|Vous atteignez un niveau impressionnant.|Tu gihîştî asteke balkêş.|گەیشتوویتە ئاستێکی سەرنجڕاکێش.
+Your weekly achievement is remarkable.|دستاورد هفتگی شما چشمگیر است.|Замечательный результат за неделю.|Votre réussite de la semaine est remarquable.|Serkeftina te ya heftane balkêş e.|دەستکەوتی هەفتانەت سەرسوڕهێنەرە.
+You’re almost at full completion.|تقریباً همه چیز تمام است.|Почти всё выполнено.|Presque tout est terminé.|Hema her tişt qediyaye.|نزیکە هەمووی تەواو بێت.
+A perfect week; every goal completed.|هفته‌ای بی‌نقص؛ همهٔ هدف‌ها کامل شد.|Идеальная неделя: все цели выполнены.|Semaine parfaite : tous les objectifs atteints.|Hefteyeke bêkêmasî; hemû armanc temam bûn.|هەفتەیەکی تەواو؛ هەموو ئامانجەکان بەدیهاتن.
+Progress picture|تصویر پیشرفت|Картинка прогресса|Image de progression|Wêneyê pêşketinê|وێنەی پێشکەوتن
+No moon yet|هنوز ماهی نیست|Луны пока нет|Pas encore de lune|Hîn heyv tune|هێشتا مانگ نییە
+Moon days|روزهای ماه|Дни с луной|Jours avec lune|Rojên heyvê|ڕۆژانی مانگ
+Moon days this year: {}|روزهای ماه امسال: {}|Дней с луной в этом году: {}|Jours avec lune cette année : {}|Rojên heyvê îsal: {}|ڕۆژانی مانگ ئەمساڵ: {}
+Moon days this year:|روزهای ماه امسال:|Дней с луной в этом году:|Jours avec lune cette année :|Rojên heyvê îsal:|ڕۆژانی مانگ ئەمساڵ:
+{} moon days|{} روز ماه|дней с луной: {}|{} jours avec lune|{} rojên heyvê|{} ڕۆژی مانگ
+The first light; your progress has begun.|اولین روشنایی؛ پیشرفت شما آغاز شد.|Первый свет: начало положено.|La première lueur : c’est parti.|Ronahiya yekem; pêşketina te dest pê kir.|یەکەم ڕووناکی؛ پێشکەوتنت دەستیپێکرد.
+Large moon = first list, medium = second, small = others. The moon fills as you finish; a full moon means all done. 🛡 shield, ⏸ sick or travel. Tap a day to open it.|ماه بزرگ = فهرست اول، متوسط = دوم، کوچک = بقیه. ماه با انجام کارها پر می‌شود؛ ماه کامل یعنی همه انجام شد. 🛡 سپر، ⏸ بیماری یا سفر. برای باز کردن، روز را لمس کنید.|Большая луна — первый список, средняя — второй, малые — остальные. Луна растёт с выполнением; полная — всё готово. 🛡 щит, ⏸ болезнь или поездка. Нажмите на день.|Grande lune = 1re liste, moyenne = 2e, petites = autres. La lune se remplit ; pleine = tout fait. 🛡 bouclier, ⏸ maladie ou voyage. Touchez un jour.|Heyva mezin = lîsteya yekem, navîn = ya duyem, biçûk = yên din. Heyv bi qedandinê tijî dibe; heyva çardeh: hemû qediya. 🛡 mertal, ⏸ nexweşî an rêwîtî. Li rojekê bixe.|مانگی گەورە = لیستی یەکەم، مامناوەند = دووەم، بچووک = ئەوانی تر. مانگ بە تەواوکردن پڕ دەبێت؛ چواردە واتە هەمووی کرا. 🛡 قەڵغان، ⏸ نەخۆشی یان گەشت. دەست لە ڕۆژێک بدە.
+Sync between devices|همگام‌سازی بین دستگاه‌ها|Синхронизация устройств|Synchronisation entre appareils|Hevdemkirina amûran|هاوکاتکردنی ئامێرەکان
+Optional. Uses a private GitHub repository of yours. Get replaces the data on this device; nothing is merged.|اختیاری. از مخزن خصوصی GitHub خودتان استفاده می‌کند. «دریافت» داده‌های این دستگاه را جایگزین می‌کند؛ ادغامی انجام نمی‌شود.|Необязательно. Использует ваш закрытый репозиторий GitHub. «Получить» заменяет данные на устройстве, без слияния.|Facultatif. Utilise un dépôt GitHub privé à vous. Recevoir remplace les données de cet appareil, sans fusion.|Ne mecbûrî. Depoyeke te ya taybet a GitHub bi kar tîne. «Bistîne» daneyên vê amûrê diguherîne; tiştek nayê tevlihevkirin.|ئارەزوومەندانە. کۆگایەکی تایبەتی GitHub ـی خۆت بەکاردێنێت. «وەرگرتن» داتای ئەم ئامێرە دەگۆڕێت؛ تێکەڵ ناکرێت.
+Private repository (name/repository)|مخزن خصوصی (نام/مخزن)|Закрытый репозиторий (имя/репозиторий)|Dépôt privé (nom/dépôt)|Depoya taybet (nav/depo)|کۆگای تایبەت (ناو/کۆگا)
+Access token|توکن دسترسی|Токен доступа|Jeton d’accès|Tokena gihîştinê|تۆکنی دەستگەیشتن
+Connect|اتصال|Подключить|Connecter|Girêde|بەستنەوە
+Disconnect|قطع اتصال|Отключить|Déconnecter|Girêdanê qut bike|پچڕاندن
+Send|ارسال|Отправить|Envoyer|Bişîne|ناردن
+Get|دریافت|Получить|Recevoir|Bistîne|وەرگرتن
+Last sync:|آخرین همگام‌سازی:|Последняя синхронизация:|Dernière synchro :|Hevdemkirina dawî:|دوا هاوکاتکردن:
+Enter the repository as name/repository, and the token.|مخزن را به شکل نام/مخزن و توکن را وارد کنید.|Введите репозиторий как имя/репозиторий и токен.|Saisissez le dépôt (nom/dépôt) et le jeton.|Depoyê wek nav/depo û tokenê binivîse.|کۆگاکە وەک ناو/کۆگا و تۆکنەکە بنووسە.
+Disconnect? The token is removed from this device. Your data stays.|قطع اتصال شود؟ توکن از این دستگاه پاک می‌شود و داده‌ها می‌ماند.|Отключить? Токен будет удалён с устройства, данные останутся.|Déconnecter ? Le jeton est retiré, vos données restent.|Girêdan were qutkirin? Token tê rakirin, daneyên te dimînin.|پچڕێنرێت؟ تۆکن لەم ئامێرە دەسڕێتەوە و داتاکانت دەمێنن.
+The token is wrong or has expired.|توکن نادرست است یا منقضی شده.|Токен неверен или истёк.|Le jeton est faux ou expiré.|Token şaş e an dema wê qediyaye.|تۆکنەکە هەڵەیە یان کاتی بەسەرچووە.
+GitHub refused. Check that the token may read and write Contents.|GitHub رد کرد. بررسی کنید توکن اجازهٔ خواندن و نوشتن Contents دارد.|GitHub отказал. Проверьте право чтения и записи Contents.|GitHub a refusé. Vérifiez le droit de lecture et d’écriture Contents.|GitHub red kir. Binêre ka token destûra xwendin û nivîsandina Contents heye.|GitHub ڕەتیکردەوە. دڵنیابە تۆکن مۆڵەتی خوێندنەوە و نووسینی Contents ـی هەیە.
+Repository not found, or the token cannot open it.|مخزن پیدا نشد یا توکن به آن دسترسی ندارد.|Репозиторий не найден или токен не имеет доступа.|Dépôt introuvable, ou le jeton n’y a pas accès.|Depo nehat dîtin, an token nikare veke.|کۆگاکە نەدۆزرایەوە، یان تۆکن ناتوانێت بیکاتەوە.
+GitHub did not accept the request. Try again later.|GitHub درخواست را نپذیرفت. بعداً دوباره تلاش کنید.|GitHub не принял запрос. Попробуйте позже.|GitHub n’a pas accepté la demande. Réessayez plus tard.|GitHub daxwaz nepejirand. Paşê dîsa biceribîne.|GitHub داواکارییەکەی قبوڵ نەکرد. دواتر هەوڵ بدەرەوە.
+That repository is public. Make it private first. Nothing was sent.|این مخزن عمومی است. اول خصوصی‌اش کنید. چیزی ارسال نشد.|Репозиторий открытый. Сначала сделайте его закрытым. Ничего не отправлено.|Ce dépôt est public. Rendez-le privé. Rien n’a été envoyé.|Ev depo vekirî ye. Pêşî wê bike taybet. Tiştek nehat şandin.|ئەم کۆگایە گشتییە. سەرەتا تایبەتی بکە. هیچ نەنێردرا.
+Could not reach GitHub. Check your internet.|دسترسی به GitHub ممکن نشد. اینترنت را بررسی کنید.|Нет связи с GitHub. Проверьте интернет.|GitHub injoignable. Vérifiez internet.|Negihîşt GitHub. Înternetê kontrol bike.|نەگەیشتە GitHub. ئینتەرنێت بپشکنە.
+The online copy was not made by this device since its last sync. Replace it with the data on this device?|نسخهٔ آنلاین پس از آخرین همگام‌سازی از این دستگاه نیست. با داده‌های این دستگاه جایگزین شود؟|Онлайн-копия изменена не этим устройством. Заменить её данными этого устройства?|La copie en ligne ne vient pas de cet appareil. La remplacer par ses données ?|Kopiya serhêl ne ji vê amûrê ye. Bi daneyên vê amûrê were guhertin?|کۆپی سەرهێڵ هی ئەم ئامێرە نییە. بە داتای ئەم ئامێرە بگۆڕدرێت؟
+Sent. Now press Get on your other device.|ارسال شد. اکنون در دستگاه دیگر «دریافت» را بزنید.|Отправлено. Теперь нажмите «Получить» на другом устройстве.|Envoyé. Touchez Recevoir sur l’autre appareil.|Hat şandin. Niha li amûra din li «Bistîne» bixe.|نێردرا. ئێستا لە ئامێرەکەی تر «وەرگرتن» دابگرە.
+There is nothing online yet. Press Send on the other device first.|هنوز چیزی آنلاین نیست. اول در دستگاه دیگر «ارسال» را بزنید.|Онлайн пока пусто. Сначала нажмите «Отправить» на другом устройстве.|Rien en ligne. Touchez d’abord Envoyer sur l’autre appareil.|Hîn tiştek serhêl tune. Pêşî li amûra din li «Bişîne» bixe.|هێشتا هیچ لە سەرهێڵ نییە. سەرەتا لە ئامێرەکەی تر «ناردن» دابگرە.
+Replace everything on this device with the online copy?|همه چیز این دستگاه با نسخهٔ آنلاین جایگزین شود؟|Заменить всё на устройстве онлайн-копией?|Remplacer tout sur cet appareil par la copie en ligne ?|Her tiştê vê amûrê bi kopiya serhêl were guhertin?|هەموو شتی ئەم ئامێرە بە کۆپی سەرهێڵ بگۆڕدرێت؟
+Done. This device now has the online copy.|انجام شد. این دستگاه اکنون نسخهٔ آنلاین را دارد.|Готово. На устройстве теперь онлайн-копия.|Terminé. Cet appareil a la copie en ligne.|Temam. Ev amûr niha kopiya serhêl heye.|تەواو. ئەم ئامێرە ئێستا کۆپی سەرهێڵی هەیە.
+Restore|بازگرداندن|Вернуть|Rétablir|Vegerîne|گەڕاندنەوە
+Add class|افزودن کلاس|Добавить занятие|Ajouter un cours|Ders zêde bike|زیادکردنی وانە
+to the week shown|به هفتهٔ نمایش‌داده‌شده|в показанную неделю|à la semaine affichée|li hefteya xuyayî|بۆ هەفتەی پیشاندراو
+Day|روز|День|Jour|Roj|ڕۆژ
+Starts on (for every week classes)|شروع از (کلاس‌های هر هفته)|Начало (для еженедельных)|Commence le (cours hebdomadaires)|Destpêk (dersên heftane)|دەستپێک (وانەی هەفتانە)
+Last day (optional)|آخرین روز (اختیاری)|Последний день (необязательно)|Dernier jour (facultatif)|Roja dawî (ne mecbûrî)|دوا ڕۆژ (ئارەزوومەندانە)
+How long|مدت|Как долго|Durée|Heta kengî|بۆ ماوەی
+Every week (permanent)|هر هفته (دائمی)|Каждую неделю (постоянно)|Chaque semaine (permanent)|Her hefte (mayînde)|هەموو هەفتەیەک (هەمیشەیی)
+Streak|زنجیره|Серия|Série|Rêz|زنجیرە
+Current streak|زنجیرهٔ فعلی|Текущая серия|Série actuelle|Rêza niha|زنجیرەی ئێستا
+Longest streak|طولانی‌ترین زنجیره|Лучшая серия|Plus longue série|Rêza herî dirêj|درێژترین زنجیرە
+Shields left this month|سپر باقی‌ماندهٔ این ماه|Щитов осталось в этом месяце|Boucliers restants ce mois|Mertalên mayî vê mehê|قەڵغانی ماوە ئەم مانگە
+Backup|پشتیبان|Резервная копия|Sauvegarde|Paşgir|پاشەکەوت
+Save backup file|ذخیرهٔ فایل پشتیبان|Сохранить файл копии|Enregistrer la sauvegarde|Pelê paşgir tomar bike|فایلی پاشەکەوت هەڵبگرە
+Restore from a backup file|بازیابی از فایل پشتیبان|Восстановить из файла|Restaurer depuis un fichier|Ji pelê paşgir vegerîne|گەڕاندنەوە لە فایلی پاشەکەوت
+Temporary plans|برنامه‌های موقت|Временные планы|Plans temporaires|Planên demkî|پلانە کاتییەکان
+Between these dates you see the plan's own tasks. Afterwards your usual list returns.|بین این تاریخ‌ها کارهای برنامه را می‌بینید. بعد فهرست معمول برمی‌گردد.|Между этими датами видны задачи плана. Потом вернётся обычный список.|Entre ces dates, vous voyez les tâches du plan. Ensuite votre liste habituelle revient.|Di navbera van dîrokan de karên planê tên dîtin. Paşê lîsteya asayî vedigere.|لە نێوان ئەم بەروارانەدا کارەکانی پلان دەبینیت. دواتر لیستی ئاسایی دەگەڕێتەوە.
+End plan|پایان برنامه|Завершить план|Terminer le plan|Planê biqedîne|کۆتایی پلان
+Plan name, like Exams|نام برنامه، مثلاً امتحانات|Название плана, например «Экзамены»|Nom du plan, ex. Examens|Navê planê, wek Ezmûn|ناوی پلان، وەک تاقیکردنەوە
+From|از|С|Du|Ji|لە
+To|تا|До|Au|Heta|بۆ
+To (last day)|تا (آخرین روز)|До (последний день)|Au (dernier jour)|Heta (roja dawî)|تا (دوا ڕۆژ)
+Start with a copy of my usual tasks|با کپی کارهای معمولم شروع شود|Начать с копии обычных задач|Commencer avec une copie de mes tâches|Bi kopiya karên asayî dest pê bike|بە کۆپی کارە ئاساییەکانم دەستپێبکە
+Create plan|ساخت برنامه|Создать план|Créer le plan|Planê çêke|دروستکردنی پلان
+Time blocks|بازه‌های زمانی|Блоки времени|Créneaux|Beşên demê|بەشەکانی کات
+Used in Day plan and classes. Past days keep deleted blocks.|در برنامهٔ روز و کلاس‌ها. روزهای گذشته بازه‌های حذف‌شده را نگه می‌دارند.|Для плана дня и занятий. Прошлые дни сохраняют удалённые блоки.|Pour le plan du jour et les cours. Les jours passés gardent les créneaux supprimés.|Ji bo plana rojê û dersan. Rojên borî beşên jêbirî diparêzin.|بۆ پلانی ڕۆژ و وانەکان. ڕۆژانی ڕابردوو بەشە سڕاوەکان دەهێڵنەوە.
+Delete {}|حذف {}|Удалить {}|Supprimer {}|{} jê bibe|سڕینەوەی {}
+Block name (optional if you give hours)|نام بازه (اگر ساعت بدهید اختیاری است)|Название блока (не нужно, если указаны часы)|Nom du créneau (facultatif avec des heures)|Navê beşê (bi saetan ne mecbûrî)|ناوی بەش (ئەگەر کاتژمێر بدەیت ئارەزوومەندانەیە)
+Add time block|افزودن بازه|Добавить блок|Ajouter un créneau|Beşa demê zêde bike|زیادکردنی بەشی کات
+Colour tags|برچسب‌های رنگی|Цветные метки|Étiquettes de couleur|Etîketên rengîn|تاگی ڕەنگاوڕەنگ
+Delete tag|حذف برچسب|Удалить метку|Supprimer l’étiquette|Etîketê jê bibe|سڕینەوەی تاگ
+Tag name, like Language|نام برچسب، مثلاً زبان|Название метки, например «Язык»|Nom de l’étiquette, ex. Langue|Navê etîketê, wek Ziman|ناوی تاگ، وەک زمان
+Colour|رنگ|Цвет|Couleur|Reng|ڕەنگ
+Blue|آبی|Синий|Bleu|Şîn|شین
+Green|سبز|Зелёный|Vert|Kesk|سەوز
+Teal|سبزآبی|Бирюзовый|Sarcelle|Şînkesk|شینی سەوزباو
+Yellow|زرد|Жёлтый|Jaune|Zer|زەرد
+Brown|قهوه‌ای|Коричневый|Marron|Qehweyî|قاوەیی
+Grey|خاکستری|Серый|Gris|Gewr|خۆڵەمێشی
+Red|قرمز|Красный|Rouge|Sor|سوور
+Pink|صورتی|Розовый|Rose|Pembe|پەمەیی
+Purple|بنفش|Фиолетовый|Violet|Mor|مۆر
+Orange|نارنجی|Оранжевый|Orange|Porteqalî|پرتەقاڵی
+Add tag|افزودن برچسب|Добавить метку|Ajouter l’étiquette|Etîket zêde bike|زیادکردنی تاگ
+Theme|تم|Тема|Thème|Tema|ڕووکار
+Light|روشن|Светлая|Clair|Ronî|ڕووناک
+Dark|تاریک|Тёмная|Sombre|Tarî|تاریک
+Ocean|اقیانوس|Океан|Océan|Okyanûs|زەریا
+Forest|جنگل|Лес|Forêt|Daristan|دارستان
+Sakura|ساکورا|Сакура|Sakura|Sakura|ساکورا
+Sound and vibration when first list is finished|صدا و لرزش وقتی فهرست اول تمام شد|Звук и вибрация после первого списка|Son et vibration quand la 1re liste est finie|Deng û lerzîn dema lîsteya yekem qediya|دەنگ و لەرزین کاتێک لیستی یەکەم تەواو بوو
+This month|این ماه|Этот месяц|Ce mois|Ev meh|ئەم مانگە
+Complete days|روزهای کامل|Полные дни|Jours complets|Rojên temam|ڕۆژە تەواوەکان
+Reset|بازنشانی|Сброс|Réinitialiser|Ji nû ve saz bike|ڕیسێت
+This erases everything|این همه چیز را پاک می‌کند|Это удалит всё|Ceci efface tout|Ev her tiştî jê dibe|ئەمە هەموو شتێک دەسڕێتەوە
+Tasks, lists, history, streaks, classes, exams, plans and tags.|کارها، فهرست‌ها، تاریخچه، زنجیره‌ها، کلاس‌ها، امتحان‌ها، برنامه‌ها و برچسب‌ها.|Задачи, списки, история, серии, занятия, экзамены, планы и метки.|Tâches, listes, historique, séries, cours, examens, plans et étiquettes.|Kar, lîste, dîrok, rêz, ders, ezmûn, plan û etîket.|کار، لیست، مێژوو، زنجیرە، وانە، تاقیکردنەوە، پلان و تاگ.
+If you have not saved a backup, your progress is lost for good.|اگر پشتیبان نگرفته باشید، پیشرفت‌تان برای همیشه از بین می‌رود.|Без резервной копии прогресс будет потерян навсегда.|Sans sauvegarde, vos progrès sont perdus pour toujours.|Heke paşgir negirtibe, pêşketina te bi temamî winda dibe.|ئەگەر پاشەکەوتت نەکردبێت، پێشکەوتنت بۆ هەمیشە لەدەست دەچێت.
+Back up first|اول پشتیبان بگیرید|Сначала сохранить копию|Sauvegarder d’abord|Pêşî paşgir bigire|سەرەتا پاشەکەوت بکە
+Type reset to confirm|برای تأیید reset را بنویسید|Введите reset для подтверждения|Tapez reset pour confirmer|Ji bo pejirandinê reset binivîse|بۆ دڵنیاکردنەوە reset بنووسە
+Erase everything|پاک کردن همه چیز|Стереть всё|Tout effacer|Her tiştî jê bibe|هەموو شتێک بسڕەوە
+Could not save on this device|ذخیره روی این دستگاه ممکن نشد|Не удалось сохранить на устройстве|Enregistrement impossible sur cet appareil|Li vê amûrê nehat tomarkirin|لەم ئامێرە پاشەکەوت نەکرا
+That name is already used. Choose a different one.|این نام قبلاً استفاده شده است. نام دیگری انتخاب کنید.|Это название уже занято. Выберите другое.|Ce nom existe déjà. Choisissez-en un autre.|Ev nav jixwe tê bikaranîn. Navekî din hilbijêre.|ئەم ناوە پێشتر بەکارهاتووە. ناوێکی تر هەڵبژێرە.
+Give a name, or both hours.|نام یا هر دو ساعت را بدهید.|Укажите название или оба времени.|Donnez un nom ou les deux heures.|Navek an her du saetan bide.|ناو یان هەردوو کاتژمێر بدە.
+The end time must be after the start time.|پایان باید بعد از شروع باشد.|Конец должен быть позже начала.|La fin doit suivre le début.|Divê dawî piştî destpêkê be.|کۆتایی دەبێت دوای دەستپێک بێت.
+Delete this time block? Things in it move to Any time from today.|این بازه حذف شود؟ موارد آن از امروز به «هر زمان» می‌روند.|Удалить блок? С сегодняшнего дня всё из него перейдёт в «В любое время».|Supprimer ce créneau ? Son contenu passe dans « N’importe quand » dès aujourd’hui.|Ev beş were jêbirin? Ji îro pê ve tiştên wê diçin «Her dem».|ئەم بەشە بسڕدرێتەوە؟ لە ئەمڕۆوە شتەکانی دەچنە «هەر کاتێک».
+This is not a StudyFlow backup file.|این فایل پشتیبان StudyFlow نیست.|Это не файл копии StudyFlow.|Ce n’est pas une sauvegarde StudyFlow.|Ev ne pelê paşgirê StudyFlow ye.|ئەمە فایلی پاشەکەوتی StudyFlow نییە.
+This backup is from a newer StudyFlow. Some things may not show. Continue?|این پشتیبان از نسخهٔ جدیدتر است. شاید بعضی چیزها دیده نشوند. ادامه؟|Копия из более новой версии. Часть данных может не отобразиться. Продолжить?|Cette sauvegarde vient d’une version plus récente. Certains éléments peuvent manquer. Continuer ?|Ev paşgir ji guhertoyeke nûtir e. Dibe hin tişt neyên dîtin. Bidomîne?|ئەم پاشەکەوتە لە وەشانێکی نوێترە. لەوانەیە هەندێک شت دەرنەکەون. بەردەوام بیت؟
+Replace everything in the app with this backup?|همهٔ اطلاعات برنامه با این پشتیبان جایگزین شود؟|Заменить всё в приложении этой копией?|Remplacer tout le contenu par cette sauvegarde ?|Her tişt bi vê paşgirê were guhertin?|هەموو شتێک بەم پاشەکەوتە بگۆڕدرێت؟
+Type reset in the box to confirm.|برای تأیید در کادر reset را بنویسید.|Введите reset в поле.|Tapez reset dans le champ.|Di qutiyê de reset binivîse.|لە خانەکەدا reset بنووسە.
+Erase everything? Without a backup this cannot be undone.|همه چیز پاک شود؟ بدون پشتیبان برگشت‌پذیر نیست.|Стереть всё? Без копии это необратимо.|Tout effacer ? Sans sauvegarde, c’est irréversible.|Her tişt were jêbirin? Bê paşgir venagere.|هەموو شتێک بسڕدرێتەوە؟ بێ پاشەکەوت ناگەڕێتەوە.
+Type changed. Set its goals again if you need them.|نوع تغییر کرد. در صورت نیاز هدف‌ها را دوباره تنظیم کنید.|Тип изменён. При необходимости задайте цели заново.|Type modifié. Redéfinissez les objectifs si besoin.|Cure hat guhertin. Heke pêwîst be armancan dîsa diyar bike.|جۆر گۆڕا. ئەگەر پێویستە ئامانجەکان دووبارە دابنێ.
+Pinned for {}|برای {} سنجاق شد|Закреплено на {}|Épinglé pour le {}|Ji bo {} hat asêkirin|بۆ {} هەڵواسرا
+Remove from this day only?|فقط از همین روز حذف شود؟|Убрать только в этот день?|Retirer de ce jour seulement ?|Tenê ji vê rojê were rakirin?|تەنها لەم ڕۆژە لاببرێت؟
+Remove from this day onward? Earlier days keep it.|از این روز به بعد حذف شود؟ روزهای قبل آن را نگه می‌دارند.|Убрать с этого дня? В прошлых днях останется.|Retirer à partir de ce jour ? Les jours précédents le gardent.|Ji vê rojê pê ve were rakirin? Rojên berê diparêzin.|لەم ڕۆژەوە لاببرێت؟ ڕۆژانی پێشتر دەیهێڵنەوە.
+Enter a name and a date.|نام و تاریخ را وارد کنید.|Введите название и дату.|Saisissez un nom et une date.|Nav û dîrok binivîse.|ناو و بەروار بنووسە.
+Delete this countdown?|این شمارش معکوس حذف شود؟|Удалить этот отсчёт?|Supprimer ce compte à rebours ?|Ev jimartin were jêbirin?|ئەم ژماردنە بسڕدرێتەوە؟
+Low energy. Turn on Survival mode for this day?|انرژی کم است. حالت فشرده برای این روز روشن شود؟|Мало энергии. Включить минимум на этот день?|Peu d’énergie. Activer le mode survie pour ce jour ?|Enerjî kêm e. Ji bo vê rojê moda kêmtirîn vebe?|وزە کەمە. دۆخی کەمترین بۆ ئەم ڕۆژە هەڵبکرێت؟
+Remove the shield from this day?|سپر از این روز برداشته شود؟|Снять щит с этого дня?|Retirer le bouclier de ce jour ?|Mertal ji vê rojê were rakirin?|قەڵغان لەم ڕۆژە لاببرێت؟
+No shields left this month.|این ماه سپری باقی نمانده است.|В этом месяце щитов не осталось.|Plus de boucliers ce mois.|Vê mehê mertal nemaye.|ئەم مانگە قەڵغان نەماوە.
+Use a shield ({} left). Why?|استفاده از سپر ({} باقی مانده). دلیل؟|Использовать щит (осталось: {}). Причина?|Utiliser un bouclier ({} restants). Pourquoi ?|Mertal bi kar bîne ({} mane). Çima?|قەڵغان بەکاربێنە ({} ماوە). بۆچی؟
+Remove sick / travel from this day?|بیماری / سفر از این روز برداشته شود؟|Убрать болезнь / поездку с этого дня?|Retirer maladie / voyage de ce jour ?|Nexweşî / rêwîtî ji vê rojê were rakirin?|نەخۆشی / گەشت لەم ڕۆژە لاببرێت؟
+Why? (sick, travelling, no place to study...)|دلیل؟ (بیماری، سفر، نبود جای مطالعه...)|Почему? (болезнь, поездка, негде заниматься...)|Pourquoi ? (malade, en voyage, pas de lieu pour étudier...)|Çima? (nexweş, li rê, cih tune...)|بۆچی؟ (نەخۆشی، گەشت، شوێن نییە...)
+For how many days, starting on this day?|برای چند روز، از همین روز؟|На сколько дней, начиная с этого?|Combien de jours à partir d’aujourd’hui ?|Ji vê rojê û pê ve çend roj?|لەم ڕۆژەوە بۆ چەند ڕۆژ؟
+List name|نام فهرست|Название списка|Nom de la liste|Navê lîsteyê|ناوی لیست
+Delete this list and its tasks in this temporary plan only?|این فهرست و کارهایش فقط در این برنامهٔ موقت حذف شود؟|Удалить список и задачи только в этом плане?|Supprimer cette liste et ses tâches dans ce plan seulement ?|Ev lîste û karên wê tenê di vê planê de werin jêbirin?|ئەم لیستە و کارەکانی تەنها لەم پلانەدا بسڕدرێنەوە؟
+Delete this list and its tasks from this day onward? Earlier days are kept.|این فهرست و کارهایش از این روز به بعد حذف شود؟ روزهای قبل می‌مانند.|Удалить список и задачи с этого дня? Прошлые дни сохранятся.|Supprimer cette liste et ses tâches à partir de ce jour ? Le passé est conservé.|Ev lîste û karên wê ji vê rojê pê ve werin jêbirin? Rojên berê dimînin.|ئەم لیستە و کارەکانی لەم ڕۆژەوە بسڕدرێنەوە؟ ڕۆژانی پێشتر دەمێننەوە.
+Enter a class name.|نام کلاس را وارد کنید.|Введите название занятия.|Saisissez le nom du cours.|Navê dersê binivîse.|ناوی وانە بنووسە.
+Check the dates.|تاریخ‌ها را بررسی کنید.|Проверьте даты.|Vérifiez les dates.|Dîrokan kontrol bike.|بەروارەکان بپشکنە.
+Mark this class as not happening this week?|این کلاس برای این هفته لغو شود؟|Отметить, что на этой неделе занятия не будет?|Indiquer que ce cours n’a pas lieu cette semaine ?|Ev ders vê hefteyê tune be?|ئەم وانەیە ئەم هەفتەیە نەبێت؟
+Delete this class?|این کلاس حذف شود؟|Удалить это занятие?|Supprimer ce cours ?|Ev ders were jêbirin?|ئەم وانەیە بسڕدرێتەوە؟
+Delete from this week on? Earlier weeks are kept.|از این هفته به بعد حذف شود؟ هفته‌های قبل می‌مانند.|Удалить с этой недели? Прошлые недели сохранятся.|Supprimer à partir de cette semaine ? Le passé est conservé.|Ji vê hefteyê pê ve were jêbirin? Hefteyên berê dimînin.|لەم هەفتەیەوە بسڕدرێتەوە؟ هەفتەکانی پێشوو دەمێننەوە.
+Enter a name, a start date and a last day.|نام، تاریخ شروع و آخرین روز را وارد کنید.|Введите название, начало и последний день.|Saisissez un nom, un début et un dernier jour.|Nav, destpêk û roja dawî binivîse.|ناو، دەستپێک و دوا ڕۆژ بنووسە.
+These dates overlap another plan.|این تاریخ‌ها با برنامهٔ دیگری تداخل دارند.|Даты пересекаются с другим планом.|Ces dates chevauchent un autre plan.|Ev dîrok bi planeke din re li hev dikevin.|ئەم بەروارانە لەگەڵ پلانێکی تر تێکەڵ دەبن.
+End this plan? Your usual list returns from today. Past days are kept.|این برنامه تمام شود؟ فهرست معمول از امروز برمی‌گردد. روزهای گذشته می‌مانند.|Завершить план? Обычный список вернётся с сегодняшнего дня. Прошлое сохранится.|Terminer ce plan ? Votre liste habituelle revient dès aujourd’hui. Le passé est conservé.|Ev plan biqede? Lîsteya asayî ji îro vedigere. Rojên borî dimînin.|ئەم پلانە کۆتایی پێبێت؟ لیستی ئاسایی لە ئەمڕۆوە دەگەڕێتەوە. ڕۆژانی ڕابردوو دەمێننەوە.
+Delete this tag?|این برچسب حذف شود؟|Удалить эту метку?|Supprimer cette étiquette ?|Ev etîket were jêbirin?|ئەم تاگە بسڕدرێتەوە؟
+Use these time blocks for the rest of this week?|این بازه‌ها برای بقیهٔ هفته استفاده شوند؟|Использовать эти блоки до конца недели?|Utiliser ces créneaux pour le reste de la semaine ?|Van beşan ji bo mayîna hefteyê bi kar bîne?|ئەم بەشانە بۆ پاشماوەی هەفتە بەکاربێن؟
+`;
+const TR={};const PAT=[];
+for(const line of DICT.trim().split('\n')){const p=line.split('|');TR[p[0]]=p.slice(1);
+ if(p[0].includes('{}'))PAT.push([new RegExp('^'+p[0].split('{}').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('(.+?)')+'$'),p[0]])}
+PAT.sort((a,b)=>b[1].length-a[1].length);
+function tr(text){const L=lang();if(L=='en'||!text)return text;const n=ORDER.indexOf(L),s=String(text).trim();if(!s)return text;
+ const wrap=v=>String(text).replace(s,()=>v);
+ if(TR[s])return wrap(TR[s][n]);
+ for(const[re,k]of PAT){const m=s.match(re);if(m){let i=1;return wrap(TR[k][n].replace(/\{\}/g,()=>tr(m[i++])))}}
+ if(s.includes(' · ')||s.startsWith('· '))return wrap(s.split('·').map(x=>tr(x)).join('·'));
+ const m=s.match(/^([\s·✅🛡📌✎↕‹›⠿•+(]*)(.*?)([\s·✓›‹)]*)$/u);if(m&&(m[1]||m[3])&&m[2])return wrap(m[1]+tr(m[2])+m[3]);
+ return text}
+function translate(root){const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+ while(node=walk.nextNode()){if(node.parentElement.closest('bdi,[translate="no"],textarea,svg,style,script'))continue;const v=tr(node.data);if(v!==node.data)node.data=v}
+ for(const e of root.querySelectorAll('[placeholder],[aria-label]'))for(const a of['placeholder','aria-label']){const v=e.getAttribute(a);if(v&&!e.closest('svg'))e.setAttribute(a,tr(v))}}
+/* header and bottom bar are fixed, so their English text is remembered before translating */
+function chrome(){const L=lang(),r=document.documentElement;r.lang=L;r.dir=L=='fa'||L=='ckb'?'rtl':'ltr';
+ for(const e of document.querySelectorAll('nav button'))e.textContent=tr(e.dataset.en||(e.dataset.en=e.textContent));
+ for(const e of document.querySelectorAll('header button[aria-label]'))e.setAttribute('aria-label',tr(e.dataset.en||(e.dataset.en=e.getAttribute('aria-label'))));
+ r.style.setProperty('--drop','"'+tr('Drop here')+'"')}
+const sure=t=>confirm(t)&&confirm('Are you sure? Confirm once more.');
+const alert=t=>window.alert(tr(t)),confirm=t=>window.confirm(tr(t)),prompt=(t,v)=>window.prompt(tr(t),v);
+
+/* ---------- previous versions: a copy after every change, kept for seven days ---------- */
+const KEEP=14*864e5,MOST=1000,ALL=100,STEP=10;
+let versions=null,hq=Promise.resolve(),hlast=null,htimer=0,hdb=null;
+const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const hstore=async mode=>{if(!hdb){const o=indexedDB.open('studyflowHistory',1);o.onupgradeneeded=()=>o.result.createObjectStore('v',{keyPath:'t'});hdb=await req(o)}return hdb.transaction('v',mode).objectStore('v')};
+/* only your content counts as a change, not theme, language and the like */
+const content=o=>JSON.stringify([o.items,o.lists,o.classes,o.days,o.exams,o.plans,o.tags,o.blocks,o.saved||[]]);
+function what(a,b){if(!a)return{kinds:['Starting point'],names:[]};const kinds=[],names=[],diff=k=>JSON.stringify(a[k])!=JSON.stringify(b[k]);
+ for(const[k,label]of[['items','Tasks'],['classes','Classes']]){if(!diff(k))continue;kinds.push(label);const old=new Map(a[k].map(x=>[x.id,x])),now=new Set(b[k].map(x=>x.id));
+  for(const x of a[k])if(!now.has(x.id))names.push('− '+x.name);for(const x of b[k])if(!old.has(x.id))names.push('+ '+x.name);else if(JSON.stringify(old.get(x.id))!=JSON.stringify(x))names.push(x.name)}
+ if(diff('days'))kinds.push('Ticks and notes');if(diff('lists'))kinds.push('Lists');if(['exams','plans','tags','blocks','saved'].some(diff))kinds.push('Other');
+ return{kinds,names:[...new Set(names)].slice(0,4)}}
+/* the newest 100 changes are all kept; older ones keep one in every 10, which carries the labels of the other 9 */
+const walk=(st,dir,fn)=>new Promise((ok,no)=>{const q=st.openCursor(null,dir);q.onerror=()=>no(q.error);q.onsuccess=()=>{const c=q.result;if(!c||fn(c)===false)return ok();c.continue()}});
+const join=(a,b)=>({...b,kinds:[...new Set([...(a.kinds[0]=='Starting point'?[]:a.kinds),...b.kinds])],names:[...new Set([...a.names,...b.names])].slice(0,4)});
+/* versions saved before numbering existed get numbers once, and are thinned the same way */
+async function number(st,len){let n=0,carry=null;await walk(st,'next',c=>{let v={...c.value,n:++n};if(len-n>=ALL&&n%STEP){carry=carry?join(carry,v):v;c.delete();return}if(carry){v=join(carry,v);carry=null}c.update(v)})}
+function record(data){hq=hq.then(async()=>{const o=JSON.parse(data),now=content(o);
+  if(hlast==null)await walk(await hstore('readonly'),'prev',c=>{hlast=c.value.data;return false});
+  const prev=hlast&&JSON.parse(hlast);if(prev&&content(prev)==now)return;
+  const st=await hstore('readwrite');let keys=await req(st.getAllKeys()),top=keys.length?await req(st.get(keys.at(-1))):null;
+  if(top&&!top.n){await number(st,keys.length);keys=await req(st.getAllKeys());top=await req(st.get(keys.at(-1)))}
+  const t=Math.max(Date.now(),(keys.at(-1)||0)+1),rec={t,n:(top?top.n:0)+1,data,...what(prev,o)};
+  await req(st.put(rec));keys.push(t);hlast=data;
+  const out=keys.length-ALL-1;
+  if(out>=0){const old=await req(st.get(keys[out]));if(old.n%STEP){const next=await req(st.get(keys[out+1]));await req(st.put(join(old,next)));st.delete(keys[out]);keys.splice(out,1)}}
+  keys.filter((x,n)=>x<t-KEEP||n<keys.length-MOST).forEach(x=>st.delete(x))}).catch(()=>{})}
+function track(later){clearTimeout(htimer);htimer=0;if(later)htimer=setTimeout(()=>{htimer=0;record(JSON.stringify(S))},1500);else record(JSON.stringify(S))}
+const wipeHistory=()=>{clearTimeout(htimer);hq=hq.then(async()=>{(await hstore('readwrite')).clear();hlast=null}).catch(()=>{})};
+async function loadVersions(){await hq;try{const st=await hstore('readonly'),list=[],since=Date.now()-KEEP;
+ await new Promise((ok,no)=>{const q=st.openCursor(null,'prev');q.onerror=()=>no(q.error);q.onsuccess=()=>{const c=q.result;if(!c||c.key<since)return ok();const{t,kinds,names}=c.value;list.push({t,kinds,names});c.continue()}});versions=list}catch(e){versions=[]}render()}
+async function restoreVersion(t){const rec=await req((await hstore('readonly')).get(t));if(!rec)return;const{theme,lang,sound}=S;
+ S=Object.assign(migrate(JSON.parse(rec.data)),{theme,lang,sound});datedClasses();open=null;copen=null;widths={};save();await loadVersions();alert('Restored.')}
+function versionList(){const head='<h2>Previous versions</h2><p class="mut">The newest 100 changes are all kept; older ones keep one in every 10. Each is kept for 14 days. Restoring undoes everything you did after that moment, and you can restore back again.</p>';
+ if(!versions)return head+`<div class="chips">${chip('vshow','Show versions')}</div>`;
+ const days=new Map();for(const v of versions){const k=key(new Date(v.t));if(!days.has(k))days.set(k,[]);days.get(k).push(v)}
+ return head+(versions.length?'':'<p class="mut">No versions yet.</p>')+[...days].map(([k,a],n)=>`<details ${n?'':'open'}><summary class="row">${dn(date(k).getDay())}, ${fmt(k)} · ${a.length}</summary>${a.map((v,m)=>`<div class="row"><b>${new Date(v.t).toTimeString().slice(0,8)}</b><span class="nm">${v.kinds.map(x=>`<span>${x}</span>`).join(', ')}<small class="sub">${v.names.map(u).join(', ')}</small></span>${n==0&&m==0?'<small class="mut">Now</small>':chip('vrestore','Restore',false,`data-t="${v.t}"`)}</div>`).join('')}</details>`).join('')}
+
+/* ---------- sync: two buttons, a private GitHub repository; nothing is sent unless one is pressed ---------- */
+const SKEY='studyflow_sync';let syncBusy=false;
+const syncGet=()=>{try{return JSON.parse(localStorage.getItem(SKEY))||{}}catch(e){return{}}};
+const syncPut=o=>{try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}};
+const enc64=t=>{const b=new TextEncoder().encode(t);let x='';for(let n=0;n<b.length;n+=32768)x+=String.fromCharCode(...b.subarray(n,n+32768));return btoa(x)};
+function gh(cfg,path,accept,more){return fetch('https://api.github.com/repos/'+cfg.repo+path,{cache:'no-store',...more,headers:{Authorization:'Bearer '+cfg.token,Accept:accept||'application/vnd.github+json'}})}
+const fail=m=>{throw{say:m}};
+function check(res){if(res.status==401)fail('The token is wrong or has expired.');if(res.status==403)fail('GitHub refused. Check that the token may read and write Contents.');if(res.status==404)fail('Repository not found, or the token cannot open it.');if(!res.ok)fail('GitHub did not accept the request. Try again later.');return res}
+/* returns the settings and the current online file id, after making sure the repository is private */
+async function remote(){const cfg=syncGet();const info=await check(await gh(cfg,'')).json();if(!info.private)fail('That repository is public. Make it private first. Nothing was sent.');
+ const res=await gh(cfg,'/contents/studyflow.json','application/vnd.github.object');return{cfg,sha:res.status==404?null:(await check(res).json()).sha}}
+async function syncRun(job){if(syncBusy)return;syncBusy=true;try{await job()}catch(e){alert(e.say||'Could not reach GitHub. Check your internet.')}syncBusy=false}
+const syncSend=()=>syncRun(async()=>{const{cfg,sha}=await remote();
+ if(sha&&sha!=cfg.sha&&!sure('The online copy was not made by this device since its last sync. Replace it with the data on this device?'))return;
+ const body={message:'StudyFlow sync',content:enc64(JSON.stringify({app:'studyflow',...S})),...(sha?{sha}:{})};
+ const out=await check(await gh(cfg,'/contents/studyflow.json',null,{method:'PUT',body:JSON.stringify(body)})).json();
+ syncPut({...cfg,sha:out.content.sha,at:Date.now()});render();alert('Sent. Now press Get on your other device.')});
+const syncFetch=()=>syncRun(async()=>{const{cfg,sha}=await remote();if(!sha)fail('There is nothing online yet. Press Send on the other device first.');
+ let n;try{n=JSON.parse(await check(await gh(cfg,'/contents/studyflow.json','application/vnd.github.raw+json')).text());if(n.app!='studyflow'||!valid(n))throw 0}catch(e){fail(e.say||'This is not a StudyFlow backup file.')}
+ if(!sure('Replace everything on this device with the online copy?'))return;
+ const{theme,lang,sound}=S;delete n.app;S=Object.assign(migrate(n),{theme,lang,sound});datedClasses();open=null;copen=null;widths={};save();syncPut({...cfg,sha,at:Date.now()});render();alert('Done. This device now has the online copy.')});
+function syncView(){const c=syncGet(),head='<h2>Sync between devices</h2><p class="mut">Optional. Uses a private GitHub repository of yours. Get replaces the data on this device; nothing is merged.</p>';
+ if(!c.token)return head+`<label class="mut">Private repository (name/repository)<input class="add" id="y-repo" autocapitalize="off" autocomplete="off" placeholder="name/studyflow-data"></label><label class="mut">Access token<input class="add" id="y-token" type="password" autocomplete="off"></label><div class="chips">${chip('ycon','Connect')}</div>`;
+ return head+`<p class="mut"><bdi>${esc(c.repo)}</bdi>${c.at?` · <span>Last sync:</span> <bdi>${fmt(key(new Date(c.at)))} ${new Date(c.at).toTimeString().slice(0,5)}</bdi>`:''}</p><div class="chips">${chip('ysend','Send ↑')}${chip('yget','Get ↓')}${chip('yoff','Disconnect')}</div>`}
+
+/* ---------- views ---------- */
+let view='today',arrange=false,sel=null,edit=false,open=null,mon=date(today()),yearView=false,shown=today(),widths={};
+const cur=()=>sel||today();
+const bar=(id,p)=>`<div class="bar"><i data-bar="${id}" data-w="${Math.round(p*100)}" style="width:${widths[id]??0}%"></i></div>`;
+const chip=(a,label,on,extra='')=>`<button data-a="${a}" class="${on?'sel':''}" ${extra}>${label}</button>`;
+const opts=(a,v,own)=>a.map(([x,t])=>`<option value="${esc(x)}" ${x==v?'selected':''} ${own&&x!==''?'translate="no"':''}>${esc(t)}</option>`).join('');
+const planId=k=>planAt(k)?.id;
+const lname=(l,k)=>l.planNames?.[planId(k)]||l.name;
+const listOn=(l,k)=>(!l.until||k<l.until)&&(!l.plan||l.plan==planId(k))&&!l.hidden?.[planId(k)];
+const lists=(k=cur())=>S.lists.filter(l=>listOn(l,k));
+const same=(a,b)=>a.trim().toLowerCase()==b.trim().toLowerCase();
+function taskTaken(name,k,except){const d=day(k),pl=planId(k)||null;return S.items.some(i=>i.id!=except&&(list(k,d).includes(i)||(!i.only&&(i.plan||null)==pl&&(!i.until||k<i.until)))&&same(nameOn(i,k,d),name))}
+const listTaken=(n,except)=>lists().some(l=>l.id!=except&&same(lname(l,cur()),n));
+const duplicate=()=>alert('That name is already used. Choose a different one.');
+function pageNow(i,k){const ks=Object.keys(S.days).filter(x=>x<=k&&S.days[x].page?.[i.id]!=null).sort();return ks.length?S.days[ks.at(-1)].page[i.id]:(i.page||0)}
+const tagsOf=i=>(i.tags||[]).map(t=>S.tags.find(x=>x.id==t)).filter(Boolean).map(t=>`<b class="tag" style="background:${TAGC[t.c]}">${u(t.name)}</b>`).join('');
+const tagLine=i=>tagsOf(i)?`<span class="tags">${tagsOf(i)}</span>`:'';
+
+function row(i,k,d,plan){const v=d.v[i.id]||0,note=d.memo?.[i.id],def=d.defs?.[i.id]||i.def;let info=[];
+ if(i.only)info.push('this day only');
+ if(i.weekly){const n=weekTotal(i,k);info.push(`${n}/${i.weekly} ${i.num?'':'times '}this week${n>=i.weekly?' ✓':''}`)}else if(i.num&&goal(d,i)>1)info.push('goal '+goal(d,i));
+ const name=`<span class="nm">${u(nameOn(i,k,d))}${note?` (${u(note)})`:''}${info.length?` <small class="mut">· ${info.join(' · ')}</small>`:''}${def?`<small class="sub">Done = ${u(def)}</small>`:''}${tagLine(i)}</span>`;
+ let c;
+ if(edit)c=`<button class="step" data-a="open" data-id="${i.id}" aria-label="Settings">⚙</button>`;
+ else if(i.num)c=`<button class="step" data-a="step" data-id="${i.id}" data-by="${-i.num}">−</button><input class="num" type="number" inputmode="numeric" min="0" data-num="${i.id}" value="${+v||0}"><button class="step" data-a="step" data-id="${i.id}" data-by="${i.num}">+</button>`;
+ else c=`<input type="checkbox" data-chk="${i.id}" aria-label="${esc(i.name)}" ${v?'checked':''}>`;
+ let extra='';
+ if(!edit&&i.track){const n=pageNow(i,k);extra=`<div style="width:100%" class="mut">Now at <input class="num" type="number" min="0" data-page="${i.id}" value="${+n||0}">${i.total?' / '+(+i.total)+bar('pg'+i.id,Math.min(1,n/i.total)):''}</div>`}
+ if(!edit&&i.open&&!plan&&k<=today())extra+=`<div class="chips" style="width:100%;margin:0">${i.finished==k?chip('unfinish','Undo',false,`data-id="${i.id}"`):(v?'':chip('nowork','Nothing today',false,`data-id="${i.id}"`))+chip('finish','All finished',false,`data-id="${i.id}"`)}</div>`;
+ const pinned=d.pin?.[i.id];
+ if(pinned)extra+=`<div style="width:100%"><button class="mini" data-a="unpin" data-id="${i.id}">📌 Unpin</button></div>`;
+ const handle=plan?`<button class="grab" data-grab="${i.id}" aria-label="Drag to reorder, or use arrow keys">⠿</button>`:'';
+ return`<div class="row ${pinned?'pin':''}" data-row="${i.id}" data-g="${plan?'t:'+(i.time||''):i.g}">${handle}${name}${c}${extra}</div>${edit&&open==i.id?panel(i,k,d):''}`}
+
+function panel(i,k,d){const f=(t,x)=>`<label class="mut">${t}${x}</label>`,inp=(id,val,x='')=>`<input class="add" id="${id}" value="${esc(val)}" ${x}>`;
+ return`<div class="row panel">
+${f('Name',inp('s-name',nameOn(i,k,d)))}
+${f('Apply a new name to',`<select class="add" id="s-scope">${opts([['day','This day only'],['future','This day onward'],['all','Whole history']],i.only?'day':'future')}</select>`)}
+${list(k,d).includes(i)?'':'<div class="mut">This task is not on this day, so a day note shows only if you add the task to this day. Use One day to pick another day.</div>'}
+${f('Note for this day, shown in ( )',inp('s-memo',d.memo?.[i.id]||''))}
+${f('What counts as done (every day)',inp('s-def',i.def||''))}
+${f('Different for this day',inp('s-dayd',d.defs?.[i.id]||''))}
+${f('List',`<select class="add" id="s-list">${opts(lists(k).map(l=>[l.id,lname(l,k)]),i.g,true)}</select>`)}
+${f('Type',`<select class="add" id="s-type">${opts([['0','Checkbox'],['1','Counter (+1)'],['5','Minutes (+5)']],String(i.num||0))}</select>`)}
+${f('Usual time of day',`<select class="add" id="s-time">${opts(blockOpts(i.time),i.time||'')}</select>`)}
+${i.num?f('Daily goal',inp('s-target',i.target||1,'type="number" min="1"')):''}
+<label><input type="checkbox" id="s-track" ${i.track?'checked':''}> Track a number (page, chapter)</label>
+${f('Current number',inp('s-page',pageNow(i,k),'type="number" min="0"'))}${f('Finish at (0 = no end)',inp('s-total',i.total||0,'type="number" min="0"'))}
+${i.only?'':f(i.num?'Weekly goal, total (0 = daily task)':'How often',i.num?inp('s-weekly',i.weekly||0,'type="number" min="0"'):`<select class="add" id="s-weekly">${opts([['0','Every day'],...[1,2,3,4,5,6,7].map(n=>[String(n),n+(n>1?' times':' time')+' a week'])],String(i.weekly||0))}</select>`)+`<div class="mut">Show on (none selected = every day)</div><div class="chips">${weekOrder().map(n=>chip('wd',ds(n),i.days?.includes(n),`data-wd="${n}" aria-pressed="${!!i.days?.includes(n)}"`)).join('')}</div>`}
+${S.tags.length?`<div class="mut">Tags (up to five)</div><div class="chips">${S.tags.map(t=>chip('tg',u(t.name),i.tags?.includes(t.id),`data-tag="${t.id}"`)).join('')}</div>`:''}
+${S.exams.length?f('Revision for exam',`<select class="add" id="s-exam">${opts([['','None'],...S.exams.map(e=>[e.id,e.name])],i.exam||'',true)}</select>`):''}
+<label><input type="checkbox" id="s-open" ${i.open?'checked':''}> Only while there is work (like homework)</label><br>
+${i.only?'':dateField('s-from','Starts on (empty = all past days)',i.from||'')}
+<label><input type="checkbox" id="s-core" ${i.core?'checked':''}> Needed in Survival mode</label>
+<div class="chips">${chip('save','Save',true,`data-id="${i.id}"`)}${chip('pin','Pin for next day',false,`data-id="${i.id}"`)}${i.only?'':chip('pause','Hide',false,`data-id="${i.id}"`)}</div>
+<div class="mut">Delete</div><div class="chips">${chip('skip','Remove this day only',false,`data-id="${i.id}"`)}${i.only?'':chip('end','Remove from now on',false,`data-id="${i.id}"`)+chip('before','Remove all days before this one',false,`data-id="${i.id}"`)}${chip('wipe','Delete task completely',false,`data-id="${i.id}"`)}</div></div>`}
+
+function classRows(k){return classesOn(k).map(c=>classRow(c)).join('')}
+function classRow(c,block,k){return`<div class="row"><b>${c.start?esc(c.start)+(c.end?'–'+esc(c.end):''):esc(block??c.time)||'Time not set'}</b><span class="nm">${u(c.name)}<small class="sub">Class${c.room?' · '+u(c.room):''}${c.date?' · this week only':c.changed?' · changed this week':''}</small></span>${k?`<button class="step" data-a="copen" data-id="${c.id}" data-k="${k}" aria-label="Change ${esc(c.name)}">✎</button>`:''}</div>${k&&copen==c.id+k?classPanel(S.classes.find(a=>a.id==c.id),k):''}`}
+function classPanel(c,k){const v={...c,...c.over?.[k]},f=(t,id,x,a='')=>`<label class="mut">${t}<input class="add" id="${id}" value="${esc(x||'')}" ${a}></label>`,d=`data-id="${c.id}" data-k="${k}"`,
+ wd=c.date?date(c.date).getDay():date(v.to||k).getDay();
+ return`<div class="row panel">${f('Class name','e-name',v.name)}${f('Room','e-room',v.room)}
+<label class="mut">Day<select class="add" id="e-day">${opts(weekOrder().map(n=>[String(n),dn(n)]),String(wd))}</select></label>
+<label class="mut">Time of day<select class="add" id="e-time">${opts(blockOpts(v.time),v.time||'')}</select></label>
+${f('Starts (optional)','e-start',v.start,'type="time"')}${f('Ends (optional)','e-end',v.end,'type="time"')}
+${c.date?dateField('e-date','Date',c.date):`<label class="mut">Apply to<select class="add" id="e-scope">${opts([['week','This week only'],['on','This week and all later weeks'],['all','All weeks, past too']],'week')}</select></label>
+${dateField('e-date','Or move only this one to a date (optional)')}
+${dateField('e-from','Class starts on (empty = all past weeks)',series(c)[0].from)}${dateField('e-to','Last day (empty = no end)',lastDay(c))}`}
+<div class="chips">${chip('csave','Save',true,d)}</div>
+<div class="chips">${c.date?chip('cdel','Delete class',false,d):chip('coff','No class this week',false,d)+chip('cdel','Delete from this week on',false,d)+chip('cwipe','Delete class completely',false,d)}</div></div>`}
+
+const timeOn=(x,d)=>d.time?.[x.id]??(x.time||'');
+function planView(k,d,items){const cls=classesOn(k);
+ const all=[...cls.map(x=>({x,cls:true,o:d.ord?.[x.id]??x.tord??-1,s:x.start||''})),...items.map(x=>({x,o:d.ord?.[x.id]??x.tord??1e6,s:''}))].sort((a,b)=>a.o-b.o||a.s.localeCompare(b.s));
+ const arrangeRow=({x,cls})=>`<div class="row" data-row="${x.id}" data-g="a"><button class="grab" data-grab="${x.id}" aria-label="Drag ${esc(cls?x.name:nameOn(x,k,d))}, or use arrow keys">⠿</button><span class="nm">${u(cls?x.name:nameOn(x,k,d))}${cls?`<small class="sub">Class${x.start?' · '+esc(x.start):''}</small>`:x.weekly?` <small class="mut">· ${weekTotal(x,k)}/${x.weekly} this week</small>`:''}</span></div>`;
+ let out=`<div class="chips">${chip('arrange',arrange?'Done arranging':'↕ Arrange',arrange)}</div>`;
+ const move=n=>chip('planday',n<0?'‹ Week':'Week ›',false,`data-k="${shift(k,n)}"`);
+ out=`<div class="days">${weekKeys(k).map(x=>`<button data-a="planday" data-k="${x}" class="${x==k?'sel':''}" aria-label="${dn(date(x).getDay())} ${fmt(x)}">${ds(date(x).getDay())}<br><small>${P(date(x)).d}${x==today()?' •':''}</small></button>`).join('')}</div><div class="chips">${move(-7)}${move(7)}</div>`+out;
+ if(arrange)out+='<p class="mut">Drag ⠿ to put things in a time block. This changes this day only.</p>';
+ const names=blocksOn(k),at=x=>names.includes(timeOn(x,d))?timeOn(x,d):'';
+ for(const t of [...names,'']){const a=all.filter(y=>at(y.x)==t);
+  if(arrange)out+=`<h2>${esc(t)||'Any time'}</h2><div class="block" data-block="${esc(t)}">${a.map(arrangeRow).join('')}</div>`;
+  else if(a.length)out+=`<h2>${esc(t)||'Any time'}</h2>${a.map(y=>y.cls?classRow(y.x,t):row(y.x,k,d)).join('')}`}
+ return out}
+function saveArrange(){put(cur(),d=>{for(const b of m.querySelectorAll('[data-block]'))[...b.querySelectorAll('[data-row]')].forEach((r,n)=>{map(d,'time')[r.dataset.row]=b.dataset.block;map(d,'ord')[r.dataset.row]=n})});save()}
+function examRows(){const t=today();return S.exams.map(e=>({...e,left:Math.round((date(e.date)-date(t))/864e5)})).filter(e=>edit||e.left>=0).sort((a,b)=>a.left-b.left).map(e=>{
+ const n=Object.values(S.days).reduce((sum,d)=>sum+S.items.filter(i=>i.exam==e.id&&counts(d,i)).length,0);
+ return`<div class="row"><span class="nm">${u(e.name)} <small class="mut">· ${fmt(e.date)}${n?' · '+n+' revision done':''}</small></span><b>${e.left>1?e.left+' days':e.left==1?'Tomorrow':e.left==0?'Today':'Past'}</b>${edit?`<button class="step" data-a="xdel" data-id="${e.id}" aria-label="Delete exam">✕</button>`:''}</div>`}).join('')}
+
+function missed(k){const d=S.days[k];if(!d||d.pause||d.shield||d.rest)return[];return list(k,d).filter(i=>!i.weekly&&!counts(d,i))}
+
+function addForms(k){return `${lists(k).length<6?`<div class="chips">${chip('newlist','+ New list')}</div>`:''}<h2>Add task</h2><input class="add" id="new" placeholder="Name">
+<select class="add" id="when" aria-label="How often">${opts([['0','Every day'],...[1,2,3,4,5,6].map(n=>[String(n),n+(n>1?' times':' time')+' a week']),['day','Only this day']],'0')}</select>
+<select class="add" id="type" aria-label="Type">${opts([['0','Checkbox'],['1','Counter (+1)'],['5','Minutes (+5)']],'0')}</select>
+<select class="add" id="to" aria-label="List">${opts(lists(k).map(l=>[l.id,tr('Add to:')+' '+lname(l,k)]),MAIN,true)}</select><div class="chips">${chip('add','Add task',true)}</div>
+<h2>Add exam or deadline</h2><input class="add" id="xname" placeholder="Name">${dateField('xdate','Date')}<div class="chips">${chip('xadd','Add countdown')}</div>`}
+/* dragging only works after pressing Arrange, so a stray touch cannot move anything */
+const arrangeChip=()=>`<div class="chips">${chip('arrange',arrange?'Done arranging':'↕ Arrange',arrange)}</div>`;
+const shownToAll=()=>{const t=today(),pid=planAt(t)?.id||null;return S.items.filter(i=>(i.only?i.only>=t||i.also?.some(a=>a>=t):(i.plan||null)==pid&&(!i.until||i.until>t))&&!paused(i,t))};
+function sortRows(k,items,oneDay){const d=day(k);return lists(k).map(l=>{const a=items.filter(i=>i.g==l.id);return a.length?`<h2>${u(lname(l,k))}</h2>`+a.map(i=>`<div class="row" data-row="${i.id}" data-g="${i.g}"><button class="grab" data-grab="${i.id}" aria-label="Drag to reorder, or use arrow keys">⠿</button><span class="nm">${u(nameOn(i,k,d))}</span></div>`).join(''):''}).join('')}
+function allEdit(){const t=today(),d=day(t),pid=planAt(t)?.id||null;
+ const all=S.items.filter(i=>i.only?i.only>=t||i.also?.some(a=>a>=t):(i.plan||null)==pid&&(!i.until||i.until>t));
+ const when=i=>i.only?'Only on '+fmt(i.only):[i.days?.length?weekOrder().filter(n=>i.days.includes(n)).map(dn).join(', '):'Every day',i.weekly&&!i.num?(i.weekly>1?i.weekly+' times a week':'1 time a week'):''].filter(Boolean).join(' · ');
+ const line=(i,hid)=>`<div class="row" data-row="${i.id}" data-g="${hid?'hidden':i.g}"><span class="nm">${u(nameOn(i,t,d))}<small class="sub">${when(i)}</small>${tagLine(i)}</span><button class="step" data-a="open" data-id="${i.id}" aria-label="Settings">⚙</button>${i.only?'':chip(hid?'resume':'pause',hid?'Show again':'Hide',false,`data-id="${i.id}"`)}</div>${open==i.id?panel(i,t,d):''}`;
+ let out=examRows()+(d.skip||d.names?`<div class="chips">${chip('restore',"Restore this day's removed tasks")}</div>`:'');for(const l of lists(t)){out+=`<h2>${u(lname(l,t))} <button data-a="lren" data-id="${l.id}" aria-label="Rename list">✎</button>${l.id==MAIN?'':` <button data-a="ldel" data-id="${l.id}" aria-label="Delete list">✕</button>`}</h2>`;
+  out+=all.filter(i=>i.g==l.id&&!paused(i,t)).map(i=>line(i)).join('')}
+ const hid=all.filter(i=>paused(i,t)&&lists(t).some(l=>l.id==i.g));if(hid.length)out+='<h2>Hidden for now</h2>'+hid.map(i=>line(i,true)).join('');
+ const over=S.items.filter(i=>i.finished&&i.until&&i.until<=t&&(i.plan||null)==pid);
+ if(over.length)out+='<h2>Finished</h2>'+over.map(i=>`<div class="row"><span class="nm">${u(i.name)}</span>${chip('again','Start again',false,`data-id="${i.id}"`)}</div>`).join('');
+ return out+addForms(t)}
+
+function todayView(){const k=cur(),d=day(k),all=list(k,d),plan=planAt(k),y=shift(k,-1),out=[];
+ const [run]=streaks();
+ out.push(`<div class="hero">${fires(k,[40,26,12])||`<span class="mut">${S.moon?'No moon yet':'No fire yet'}</span>`}<span class="mut">streak <b>${run}</b></span></div>`);
+ out.push(`<div class="mut">${dn(date(k).getDay())}, ${fmt(k)} ${complete(k)?'· ✅ Day complete':''}${d.shield?' · 🛡 '+u(d.shield):''}${d.pause?' · Paused: '+u(d.pause):''}${plan?' · Plan: '+u(plan.name):''}</div>`);
+ if(S.items.length&&Date.now()-(S.backup||S.since)>7*864e5)out.push(`<div class="row"><span class="nm">No backup in over a week.</span><button data-a="exp">Back up</button></div>`);
+ out.push(`<div class="chips">${chip('surv','Survival',d.survival)}${chip('shield','🛡 Shield',d.shield)}${chip('away','Sick / travel',d.pause)}${chip('focus','Focus',S.focus)}${chip('bytime','Day plan',S.byTime)}${chip('edit','✎ Edit',edit)}${sel?chip('back','Back to today'):''}</div>`);
+ if(d.survival)out.push('<div class="mut">Survival: only Survival tasks are needed. Set them in ⚙.</div>');
+ if(edit){out.push(`<div class="chips">${chip('eall','All tasks',editAll)}${chip('eday','One day',!editAll)}</div>`);
+  if(editAll){out.push(arrangeChip(),arrange?sortRows(k,shownToAll(),false):allEdit());return out.join('')}
+  out.push(`<div class="days">${weekKeys(k).map(x=>`<button data-a="planday" data-k="${x}" class="${x==k?'sel':''}" aria-label="${dn(date(x).getDay())} ${fmt(x)}">${ds(date(x).getDay())}<br><small>${P(date(x)).d}${x==today()?' •':''}</small></button>`).join('')}</div>`);
+  out.push(arrangeChip());if(arrange){out.push(sortRows(k,all,true));return out.join('')}}
+ const skipped=(k>today()?[]:missed(y)).filter(i=>all.some(x=>x.id==i.id)?!d.pin?.[i.id]&&!counts(d,i):i.only&&!i.also?.includes(k)).slice(0,3);
+ if(skipped.length&&!edit)out.push(skipped.map(i=>`<div class="row"><span class="nm mut">${sel?'Skipped the day before:':'Skipped yesterday:'} ${u(nameOn(i,y,day(y)))}</span>${chip('pinhere','Pin',false,`data-id="${i.id}"`)}</div>`).join(''));
+ const td=todayProg(k),wp=weekProg(k);
+ out.push(`<div class="card">${(x=>x.all?`<span class="mut">Priority today ${x.n}/${x.all}</span>${bar('prio',x.p)}`:'')(ratio(k,MAIN))}<span class="mut">All today ${td.n}/${td.all}</span>${bar('all',td.all?td.n/td.all:0)}<span class="mut">All this week ${wp.n}/${wp.all}</span>${bar('allw',wp.p)}${weekPic(wp.p)}</div>`);
+ out.push(examRows());
+ if(!edit)out.push(S.items.filter(i=>d.none?.[i.id]).map(i=>`<div class="row"><span class="nm mut">Nothing to do today: ${u(i.name)}</span>${chip('haswork','Undo',false,`data-id="${i.id}"`)}</div>`).join(''));
+ const vis=all.filter(i=>!S.focus||i.g==MAIN).sort((a,b)=>!!d.pin?.[b.id]-!!d.pin?.[a.id]);
+ if(S.byTime&&!edit)out.push(planView(k,d,vis));
+ else{const c=classRows(k);if(c)out.push('<h2>Classes</h2>'+c);
+  for(const l of lists(k)){if(S.focus&&l.id!=MAIN)continue;const a=vis.filter(i=>i.g==l.id);if(!a.length&&!edit)continue;
+   const r=ratio(k,l.id),w=weekProg(k,l.id);
+   out.push(`<h2>${u(lname(l,k))}${edit?` <button data-a="lren" data-id="${l.id}" aria-label="Rename list">✎</button>${l.id==MAIN?'':` <button data-a="ldel" data-id="${l.id}" aria-label="Delete list">✕</button>`}`:''}</h2>`);
+   out.push(`<span class="mut">Today ${r.n}/${r.all} · Week ${w.n}/${w.all}</span>${bar('d'+l.id,r.p)}${bar('w'+l.id,w.p)}${a.map(i=>row(i,k,d)).join('')}`)}}
+ if(edit){const off=S.items.filter(i=>!i.only&&paused(i,k));
+  if(off.length)out.push('<h2>Hidden for now</h2>'+off.map(i=>`<div class="row"><span class="nm">${u(i.name)}</span>${chip('resume','Show again',false,`data-id="${i.id}"`)}</div>`).join(''));
+  if(d.skip||d.names)out.push(`<div class="chips">${chip('restore',"Restore this day's removed tasks")}</div>`);
+  out.push(addForms(k))}
+ out.push(`<h2>Energy</h2><div class="chips">${['Low','Medium','High'].map(e=>chip('energy',e,d.energy==e,`data-e="${e}"`)).join('')}</div><textarea id="note" rows="2" placeholder="Note for the day">${esc(d.note)}</textarea>`);
+ return out.join('')}
+
+function weekView(){const t=today(),wk=weekKeys(t).filter(k=>k<=t),prev=wk.map(k=>shift(k,-7)),seven=[6,5,4,3,2,1,0].map(n=>shift(t,-n));
+ const line=(a,b)=>`<div class="row"><span class="nm">${a}</span><b>${b}</b></div>`;
+ const total=ks=>ks.reduce((s,k)=>s+list(k).filter(i=>counts(day(k),i)).length,0);
+ const all=weekProg(t);
+ let out=`<div class="card"><span class="mut">All this week ${all.n}/${all.all}</span>${bar('wkall',all.p)}${weekPic(all.p)}</div><h2>This week so far</h2>${line('Tasks done <small class="mut">· same days last week: '+total(prev)+'</small>',total(wk))}${line((S.moon?'Moon days':'Fire days')+' <small class="mut">· same days last week: '+prev.filter(lit).length+'</small>',wk.filter(lit).length)}`;
+ for(const l of lists(t)){const stat={};for(const k of wk){const d=day(k);for(const i of list(k,d).filter(i=>i.g==l.id&&!i.only)){const s=stat[i.id]||(stat[i.id]={n:i.name,done:0,miss:0});if(counts(d,i))s.done++;else if(k<t&&S.days[k]&&!i.weekly&&!d.pause&&!d.shield)s.miss++}}
+  const a=Object.values(stat);if(!a.length)continue;const most=a.filter(s=>s.done).sort((x,y)=>y.done-x.done)[0],skip=a.filter(s=>s.miss).sort((x,y)=>y.miss-x.miss)[0],quiet=a.filter(s=>!s.done).map(s=>u(s.n));
+  out+=`<h2>${u(lname(l,t))}</h2>${most?line('Most done: '+u(most.n),most.done):''}${skip?line('Skipped most: '+u(skip.n),skip.miss):''}${quiet.length?`<div class="mut">Quiet this week: ${quiet.join(', ')}</div>`:''}`}
+ const ids=S.items.filter(i=>!i.only&&seven.some(k=>list(k).includes(i)));
+ out+=`<h2>Last 7 days</h2><div class="mut">Tap a day to open it.</div><table><tr><th></th>${seven.map(k=>`<th><button data-a="day" data-k="${k}">${ds(date(k).getDay())}<br>${P(date(k)).d}</button></th>`).join('')}</tr>`;
+ out+=ids.map(i=>`<tr><td>${u(i.name)}</td>${seven.map(k=>`<td>${!list(k).includes(i)?'·':counts(day(k),i)?'✅':'–'}</td>`).join('')}</tr>`).join('');
+ return out+`<tr><td><b>${S.moon?'Moon':'Fire'}</b></td>${seven.map(k=>`<td><div class="fires">${fires(k,[14,10,6])||'–'}</div></td>`).join('')}</tr></table>`}
+
+const UNITS={en:['min','h','d','mo'],fa:['دقیقه','ساعت','روز','ماه'],ru:['мин','ч','дн','мес'],fr:['min','h','j','mois'],ku:['deqe','saet','roj','meh'],ckb:['خولەک','کاتژمێر','ڕۆژ','مانگ']};
+/* minutes grow into hours, days (24 h) and months (30 days); only the two largest parts are shown */
+function dur(n){const u=UNITS[lang()],parts=[];for(const[size,x]of[[43200,u[3]],[1440,u[2]],[60,u[1]],[1,u[0]]]){const q=Math.floor(n/size);if(q){parts.push(q+' '+x);n-=q*size}}return parts.slice(0,2).join(' ')||'0 '+u[0]}
+function totals(keys){const map=new Map();for(const i of S.items){let n=0,sum=0;for(const k of keys){const d=S.days[k],v=d?.v[i.id]||0;if(v>0){sum+=v;if(counts(d,i))n++}}
+  if(!sum&&(i.only||i.until||i.plan))continue;const id=i.name.toLowerCase()+'|'+(i.num||0),a=map.get(id)||{name:i.name,num:i.num,n:0,sum:0};a.n+=n;a.sum+=sum;map.set(id,a)}
+ return[...map.values()].map(a=>`<div class="row"><span class="nm">${u(a.name)}${a.num?`<small class="sub"><span>Total:</span> <bdi>${a.num==5?dur(a.sum):a.sum}</bdi></small>`:''}<small class="sub"><span>Days completed:</span> <bdi>${a.n}</bdi></small></span></div>`).join('')}
+const totalNote='<p class="mut">Total adds up every day. Days completed counts the days you reached the goal.</p>';
+function calView(){const{y,m:mo}=P(mon),t=today(),inM=(k,a,b)=>{const p=P(date(k));return p.y==a&&(!b||p.m==b)},keys=Object.keys(S.days);
+ const head=x=>`<div class="head">${chip('mv','‹',false,'data-by="-1" aria-label="Previous"')}<b>${x}</b>${chip('mv','›',false,'data-by="1" aria-label="Next"')}</div>`;
+ let out=`<div class="chips">${chip('month','Month',!yearView)}${chip('year','Year',yearView)}</div><div class="chips">${chip('greg','Gregorian',!S.persian)}${chip('iran','Iranian',S.persian&&!S.kurdish)}${chip('kurd','Kurdish',S.persian&&S.kurdish)}</div>`;
+ const allTime=()=>`<details><summary class="row">All time</summary>${totals(keys)}</details>`;
+ if(yearView)return out+head(y)+`<div class="mut">${S.moon?'Moon days this year:':'Fire days this year:'} ${keys.filter(k=>inM(k,y)&&lit(k)).length}</div>`+[...Array(12).keys()].map(n=>{const a=keys.filter(k=>inM(k,y,n+1));return`<button class="row" style="width:100%" data-a="gom" data-m="${n+1}"><span class="nm" style="text-align:start">${monthName(n+1)}</span><b>${a.filter(lit).length} ${S.moon?'moon days':'fire days'}</b><small class="mut">${a.filter(complete).length} complete</small></button>`}).join('')+`<h2>Totals</h2>${totalNote}${totals(keys.filter(k=>inM(k,y)))}${allTime()}`;
+ const first=monthStart(mon);let c=weekOrder().map(n=>`<small class="mut">${ds(n)}</small>`).join('')+'<span></span>'.repeat((first.getDay()-weekStart()+7)%7);
+ for(let x=first;P(x).m==mo;x=plus(x,1)){const k=key(x),d=S.days[k];c+=`<button data-a="day" data-k="${k}" ${k>t?'disabled style="opacity:.35"':''}>${P(x).d}${d?.shield?' 🛡':d?.pause||d?.rest?' ⏸':''}<span class="fires">${fires(k,[15,11,6])}</span></button>`}
+ return out+head(monthName(mo)+' '+y)+`<div class="cal">${c}</div><p class="mut">${S.moon?'Large moon = first list, medium = second, small = others. The moon fills as you finish; a full moon means all done. 🛡 shield, ⏸ sick or travel. Tap a day to open it.':'Large ember = first list, medium = second, small = others. Pink → coral → gold → red → purple (all done). 🛡 shield, ⏸ sick or travel. Tap a day to open it.'}</p><h2>Totals</h2>${totalNote}${totals(keys.filter(k=>inM(k,y,mo)))}${allTime()}`}
+
+function classView(){const t=today(),ks=weekKeys(cweek||t),now=ks.includes(t),hidden=ks.flatMap(k=>S.classes.filter(c=>c.over?.[k]?.off||c.over?.[k]?.to).map(c=>({c,k})));
+ return`<div class="head">${chip('cweek','‹',false,'data-by="-7" aria-label="Previous week"')}<b>${now?'This week':fmt(ks[0])+' – '+fmt(ks[6])}</b>${chip('cweek','›',false,'data-by="7" aria-label="Next week"')}</div>
+${ks.map(k=>{const a=classesOn(k);return a.length?`<h2>${dn(date(k).getDay())} · ${P(date(k)).d} ${monthName(P(date(k)).m)}</h2>${a.map(c=>classRow(c,undefined,c.orig||k)).join('')}`:''}).join('')||'<p class="mut">No classes in this week.</p>'}
+${hidden.map(({c,k})=>`<div class="row"><span class="nm mut">${c.over[k].off?'No class:':'Moved:'} ${u(c.name)}, ${dn(date(k).getDay())}${c.over[k].off?'':' → '+fmt(c.over[k].to)}</span>${chip('cback','Restore',false,`data-id="${c.id}" data-k="${k}"`)}</div>`).join('')}
+<h2>Add class${now?'':' (to the week shown)'}</h2><input class="add" id="c-name" placeholder="Class name"><input class="add" id="c-room" placeholder="Room (optional)">
+<select class="add" id="c-day" aria-label="Day">${opts(weekOrder().map(n=>[String(n),dn(n)]),String(date(t).getDay()))}</select>
+<select class="add" id="c-time" aria-label="Time of day">${opts(blockOpts(),'')}</select>
+<label class="mut">Starts (optional)<input class="add" type="time" id="c-start"></label><label class="mut">Ends (optional)<input class="add" type="time" id="c-end"></label>
+${dateField('c-from','Starts on (for every week classes)',t)}${dateField('c-to','Last day (optional)')}
+<select class="add" id="c-keep" aria-label="How long">${opts([['all','Every week (permanent)'],['week','This week only']],'all')}</select><div class="chips">${chip('cadd','Add class',true)}</div>`}
+function moreView(){const[now,best]=streaks(),t=today(),p=P(date(t)),month=Object.keys(S.days).filter(k=>{const q=P(date(k));return q.y==p.y&&q.m==p.m});
+ const line=(a,b)=>`<div class="row"><span class="nm">${a}</span><b>${b}</b></div>`;
+ return`<h2>Language</h2><select class="add" id="lang" aria-label="Language" translate="no">${opts(Object.entries(LANGS),lang())}</select><h2>Streak</h2>${line('Current streak',now)}${line('Longest streak',best)}${line('Shields left this month',shields(t))}
+<h2>Backup</h2><div class="chips">${chip('exp','Save backup file')}</div><label class="mut">Restore from a backup file<input class="add" type="file" id="imp" accept=".json,application/json"></label>
+${syncView()}${versionList()}<h2>Temporary plans</h2><div class="mut">Between these dates you see the plan's own tasks. Afterwards your usual list returns.</div>
+${S.plans.map(x=>`<div class="row"><span class="nm">${u(x.name)}<small class="sub">${fmt(x.start)} – ${fmt(x.end)}</small></span><button class="step" data-a="pdel" data-id="${x.id}" aria-label="End plan">✕</button><div class="chips" style="width:100%;margin:0">${chip('psave','Save for later',false,`data-id="${x.id}"`)}</div></div>`).join('')}
+${(S.saved||[]).length?'<div class="mut">Saved plans</div>'+S.saved.map(x=>`<div class="row"><span class="nm">${u(x.name)}<small class="sub">${x.items.map(i=>u(i.name)).join(', ')}</small></span><button class="step" data-a="sdel" data-id="${x.id}" aria-label="Delete saved plan">✕</button></div>`).join(''):''}
+<input class="add" id="p-name" placeholder="Plan name, like Exams">${dateField('p-start','From')}${dateField('p-end','To (last day)')}<label><input type="checkbox" id="p-copy" checked> Start with a copy of my usual tasks</label>${(S.saved||[]).length?`<label class="mut">Or use a saved plan<select class="add" id="p-saved">${opts([['','None'],...S.saved.map(x=>[x.id,x.name])],'',true)}</select></label>`:''}<div class="chips">${chip('padd','Create plan')}</div>
+<h2>Time blocks</h2><div class="mut">Used in Day plan and classes. Past days keep deleted blocks.</div>
+<div class="mut">Press Arrange to change the order. ✎ renames a block and keeps everything in it.</div><div class="chips">${chip('bsort',bsort?'Done arranging':'↕ Arrange',bsort)}</div>${blockRows()}
+<input class="add" id="b-name" placeholder="Block name (optional if you give hours)"><label class="mut">From<input class="add" type="time" id="b-start"></label><label class="mut">To<input class="add" type="time" id="b-end"></label><div class="chips">${chip('badd','Add time block')}</div>
+<h2>Colour tags</h2>${S.tags.map(x=>`<div class="row"><span class="nm"><b class="tag" style="background:${TAGC[x.c]}">${u(x.name)}</b></span><button class="step" data-a="tdel" data-id="${x.id}" aria-label="Delete tag">✕</button></div>`).join('')}
+<input class="add" id="t-name" placeholder="Tag name, like Language"><select class="add" id="t-col" aria-label="Colour">${opts(TAGN.map((n,i)=>[String(i),n]),'0')}</select><div class="chips">${chip('tadd','Add tag')}</div>
+<h2>Theme</h2><div class="chips">${THEMES.map(([v,n])=>chip('theme',n,S.theme==v,`data-v2="${v}"`)).join('')}</div>
+<h2>Progress picture</h2><div class="chips">${chip('pic','Ember',!S.moon,'data-m="0"')}${chip('pic','Moon',S.moon,'data-m="1"')}</div>
+<h2>Settings</h2><div class="chips">${chip('sound','Sound and vibration when first list is finished',S.sound)}</div>
+<h2>This month</h2>${line(S.moon?'Moon days':'Fire days',month.filter(lit).length)}${line('Complete days',month.filter(complete).length)}
+${totalNote}${totals(month)}
+<h2>Reset</h2><div class="card danger"><b>This erases everything</b><p>Tasks, lists, history, streaks, classes, exams, plans and tags. <b>If you have not saved a backup, your progress is lost for good.</b></p><div class="chips">${chip('exp','Back up first')}</div><label class="mut">Type reset to confirm<input class="add" id="r-word" autocomplete="off" autocapitalize="off"></label><div class="chips">${chip('reset','Erase everything')}</div></div>`}
+
+const HELP=[
+['Today','Tick a box, or use − and + for counters and minutes. The bars at the top show your priority list today, all your tasks today, and this week. At the bottom you can set your energy and write a note.'],
+['Lists','Your first list is the important one. You can have up to six. In Edit, use + New list, ✎ to rename and ✕ to delete.'],
+['Adding tasks','Tap ✎ Edit, then type a name. Choose every day, 1 to 6 times a week, or only this day. Choose Checkbox, Counter or Minutes. Two tasks shown together cannot have the same name.'],
+['Task settings ⚙','Name, note for one day, what counts as done, list, type, usual time of day, daily goal, page or chapter number, how often, weekdays, tags, exam and Survival.'],
+['Renaming','Choose: this day only, this day onward, or whole history.'],
+['Removing and hiding','Open a task’s ⚙ to remove it for this day, from now on, from all earlier days, or completely. Every delete asks twice. Hide puts a task aside until you press Show again.'],
+['Reordering','In Edit, press Arrange, then drag ⠿ inside a list and press Done arranging. Nothing moves unless Arrange is on. In Day plan, use its Arrange button to move things between time blocks.'],
+['Week bars','An everyday task counts once for each day it is shown, so up to 7. A task set to 3 times a week counts as 3. A one-day task counts as 1. A weekly total, such as 120 minutes, counts as 1. Sick, travel and shield days are left out.'],
+['Weekly tasks','A task without fixed days counts in the day bar until you reach its weekly number. It is not needed for Day complete. For homework, turn on “Only while there is work” in ⚙: then you get “Nothing today” and “All finished”.'],
+['Embers','Big is the first list, medium the second, small the others. The colour moves through 20 stages: pink, coral, tangerine, gold, red, ruby and purple. Midnight purple means everything in that list is done.'],
+['Streak and Day complete','The streak continues with at least one task in your first list. Day complete means all its everyday tasks are done.'],
+['Survival','For busy days. All tasks stay on screen, but only those ticked “Needed in Survival mode” in ⚙ are needed for Day complete.'],
+['Shield','2 per month. They do not add up. A reason is needed. The streak does not break.'],
+['Sick / travel','For longer absences. Give a reason and a number of days. The streak does not break.'],
+['Focus','Only changes what you see: it hides every list except the first. It does not change what you need to do.'],
+['Day plan','Shows classes and tasks together by time of day. Tap ↕ Arrange and drag them between blocks for that day only. Pick any day in the row of weekdays to plan it ahead. Future days cannot be ticked yet. The usual time of a task is set in ⚙.'],
+['Pin','In ⚙, Pin for next day. A one-day task is carried forward. Yesterday skips can be pinned from the top. Pinned tasks stay at the top of their list. Tap Unpin to remove.'],
+['Page or chapter','In ⚙, tick Track a number. Set the current number and, if you like, where it finishes.'],
+['Exams','In Edit, add an exam or deadline to see the days left. In ⚙, link revision tasks to it.'],
+['Temporary plans','Under More, give a name and dates. “Save for later” keeps a plan’s tasks and lists so you can use them again under “Or use a saved plan”. Delete a saved plan with ✕.'],
+['Tags','Create coloured tags in More, then pick up to five in ⚙.'],
+['Week','Shows your week as an ember or a moon: choose it under More, in Progress picture. The same style is used everywhere. The moon fills up and is full when every goal is done. It also compares with last week.'],
+['Calendar','Month or year, Gregorian, Iranian or Kurdish. Tap a day to see or edit it. In Iranian and Kurdish, weeks start on Saturday.'],
+['Time blocks','Under More you see each block’s hours. Press Arrange to reorder with ⠿. Use ✎ to rename or change hours, ✕ to delete. Renaming keeps everything in the block. Deleting works from today on; past days keep it.'],
+['Classes','Add classes every week, between two dates, or for one week only. ✎ changes the name, room, day and time: for this week, from this week on, or all weeks. You can move a single class to any date. “No class this week” skips it once; “Delete class completely” removes it from every week.'],
+['Themes','Choose one of five in More, or tap ◐ to go through them.'],
+['Backup and reset','Save a backup in More and keep it off your phone. Restore replaces everything. Reset erases everything after you type reset. Clearing browser data also erases your progress.'],
+['Offline','Open the app once with internet. After that it works without it.'],
+['Previous versions','Under More, the newest 100 changes are all kept and older ones keep one in every 10, for 14 days (at most 1000 versions, oldest removed first). Open the list, pick the moment and press Restore.'],
+['Edit screen','✎ Edit opens All tasks, showing every task whatever its day. One day edits the day you pick.'],
+['Homework','In a task’s ⚙ turn on “Only while there is work”. Then use “Nothing today”, or “All finished”. Start a finished task again under All tasks.'],
+['Totals','Under Calendar, each task shows its Total (added up over every day) and Days completed, for the month or year shown, and All time. Example: 5 lessons one day and 6 another gives Total 11, Days completed 2. Minutes become hours, days (24 hours) and months (30 days).'],
+['Languages','Choose the language at the top of More. Your own names and notes are never translated.'],
+['Sync','Optional. Under More, connect a private repository and a token. Press Send on one device and Get on the other. Nothing is merged. Needs internet only for these two buttons.']];
+const HELPX={"fa": [["امروز", "تیک بزنید یا با − و + شمارنده و دقیقه را تغییر دهید. نوارهای بالا فهرست اولویت امروز، همهٔ کارهای امروز و این هفته را نشان می‌دهند. پایین صفحه انرژی و یادداشت را ثبت کنید."], ["فهرست‌ها", "فهرست اول مهم‌ترین است. تا شش فهرست می‌توانید داشته باشید. در ویرایش: + فهرست جدید، ✎ تغییر نام، ✕ حذف."], ["افزودن کار", "ویرایش را بزنید و نام را بنویسید. هر روز، ۱ تا ۶ بار در هفته یا فقط همین روز را انتخاب کنید و نوع را: تیک، شمارنده یا دقیقه. دو کار همزمان نمی‌توانند هم‌نام باشند."], ["تنظیمات کار ⚙", "نام، یادداشت روز، معیار انجام، فهرست، نوع، زمان معمول، هدف روزانه، شمارهٔ صفحه یا فصل، تکرار، روزهای هفته، برچسب، امتحان و حالت فشرده."], ["تغییر نام", "انتخاب کنید: فقط همین روز، از این روز به بعد، یا کل تاریخچه."], ["حذف و پنهان کردن", "در ⚙ کار را برای همین روز، از این به بعد، از همهٔ روزهای قبل یا کاملاً حذف کنید. هر حذف دو بار تأیید می‌خواهد. «پنهان کردن» آن را موقتاً کنار می‌گذارد."], ["ترتیب", "در ویرایش «چیدن» را بزنید، ⠿ را داخل فهرست بکشید و «پایان چیدن» را بزنید. بدون «چیدن» چیزی جابه‌جا نمی‌شود. در برنامهٔ روز هم «چیدن» برای جابه‌جایی بین بازه‌هاست."], ["نوارهای هفته", "کار روزانه به ازای هر روز یک‌بار حساب می‌شود (تا ۷). کار سه‌بار در هفته ۳ حساب می‌شود. کار یک‌روزه و مجموع هفتگی ۱. روزهای بیماری، سفر و سپر حساب نمی‌شوند."], ["کارهای هفتگی", "کار بدون روز ثابت تا رسیدن به عدد هفتگی در نوار روز حساب می‌شود و برای روز کامل لازم نیست. برای تکلیف، در ⚙ «فقط وقتی کاری هست» را روشن کنید: «امروز کاری نیست» و «کلاً تمام شد» ظاهر می‌شوند."], ["شعله‌ها", "بزرگ فهرست اول، متوسط دوم، کوچک بقیه. رنگ در ۲۰ مرحله از صورتی، مرجانی، طلایی و قرمز تا بنفش تغییر می‌کند. بنفش تیره یعنی آن فهرست کامل شده."], ["زنجیره و روز کامل", "زنجیره با انجام دست‌کم یک کار از فهرست اول ادامه می‌یابد. روز کامل یعنی همهٔ کارهای روزانهٔ آن انجام شده."], ["حالت فشرده", "برای روزهای شلوغ. همهٔ کارها دیده می‌شوند، ولی برای روز کامل فقط کارهای علامت‌خوردهٔ این حالت لازم‌اند."], ["سپر", "ماهی ۲ عدد و جمع نمی‌شوند. دلیل لازم است. زنجیره نمی‌شکند."], ["بیماری / سفر", "برای غیبت طولانی. دلیل و تعداد روز بدهید. زنجیره نمی‌شکند."], ["تمرکز", "فقط نمایش را تغییر می‌دهد: همهٔ فهرست‌ها جز اولی پنهان می‌شوند. آنچه باید انجام دهید تغییر نمی‌کند."], ["برنامهٔ روز", "کلاس‌ها و کارها بر اساس زمان. با «چیدن» فقط برای همان روز بین بازه‌ها بکشید. از ردیف روزها هر روزی را از پیش برنامه‌ریزی کنید. روزهای آینده هنوز تیک نمی‌خورند. زمان معمول در ⚙ است."], ["سنجاق", "در ⚙ «سنجاق برای روز بعد». کار یک‌روزه منتقل می‌شود. جاافتاده‌های دیروز را از بالا سنجاق کنید. سنجاق‌شده‌ها بالای فهرست خود می‌مانند."], ["صفحه یا فصل", "در ⚙ «ثبت عدد» را بزنید و عدد فعلی و در صورت تمایل پایان را وارد کنید."], ["امتحان‌ها", "در ویرایش امتحان یا مهلت اضافه کنید تا روزهای مانده را ببینید. در ⚙ کار مرور را به آن وصل کنید."], ["برنامه‌های موقت", "در «بیشتر» نام و تاریخ بدهید. «ذخیره برای بعد» کارها و فهرست‌ها را نگه می‌دارد تا دوباره استفاده کنید. با ✕ حذف کنید."], ["برچسب‌ها", "در «بیشتر» برچسب رنگی بسازید و تا پنج تا در ⚙ انتخاب کنید."], ["هفته", "هفته را به شکل شعله یا ماه ببینید؛ در «بیشتر» انتخاب کنید. ماه پر می‌شود و با انجام همهٔ هدف‌ها کامل است. مقایسه با هفتهٔ قبل هم هست."], ["تقویم", "ماه یا سال، میلادی، ایرانی یا کردی. برای دیدن یا ویرایش روز را لمس کنید. در ایرانی و کردی هفته از شنبه است."], ["بازه‌های زمانی", "ساعت هر بازه در «بیشتر» دیده می‌شود. «چیدن» را بزنید و با ⠿ ترتیب دهید. ✎ نام و ساعت، ✕ حذف. تغییر نام همه چیز را نگه می‌دارد. حذف از امروز اثر دارد."], ["کلاس‌ها", "هر هفته، بین دو تاریخ یا فقط یک هفته. ✎ نام، اتاق، روز و ساعت را تغییر می‌دهد: برای همین هفته، از این هفته به بعد یا همهٔ هفته‌ها. یک جلسه را می‌توان به هر تاریخی برد. «حذف کامل کلاس» آن را از همهٔ هفته‌ها پاک می‌کند."], ["تم‌ها", "در «بیشتر» یکی از پنج تم را انتخاب کنید یا ◐ را بزنید."], ["پشتیبان و بازنشانی", "در «بیشتر» پشتیبان بگیرید و بیرون از گوشی نگه دارید. بازیابی همه چیز را جایگزین می‌کند. بازنشانی پس از نوشتن reset همه چیز را پاک می‌کند. پاک کردن دادهٔ مرورگر هم همین‌طور."], ["بدون اینترنت", "یک بار با اینترنت باز کنید. بعد بدون آن کار می‌کند."], ["نسخه‌های قبلی", "۱۰۰ تغییر آخر همگی نگه داشته می‌شوند؛ از قدیمی‌ترها یکی از هر ۱۰ تا. در «بیشتر» هر تغییر ۱۴ روز نگه داشته می‌شود. لحظه‌ای را انتخاب و بازگردانی کنید."], ["صفحهٔ ویرایش", "✎ ویرایش «همهٔ کارها» را باز می‌کند. «یک روز» روز انتخابی را ویرایش می‌کند."], ["تکلیف", "در ⚙ «فقط وقتی کاری هست» را روشن کنید. سپس «امروز کاری نیست» یا «کلاً تمام شد» را بزنید."], ["مجموع‌ها", "در تقویم برای هر کار «مجموع» (جمع همهٔ روزها) و «روزهای تکمیل» برای ماه، سال و کل دوره دیده می‌شود. مثلاً ۵ و ۶ می‌شود مجموع ۱۱ در ۲ روز. دقیقه‌ها به ساعت، روز و ماه تبدیل می‌شوند."], ["زبان‌ها", "زبان را بالای «بیشتر» انتخاب کنید. نام‌ها و یادداشت‌های شما ترجمه نمی‌شوند."], ["همگام‌سازی", "اختیاری. در «بیشتر» یک مخزن خصوصی و توکن را وصل کنید. «ارسال» را در یک دستگاه و «دریافت» را در دیگری بزنید. ادغام نمی‌شود. فقط با اینترنت."]], "ru": [["Сегодня", "Ставьте галочки или меняйте счётчики и минуты кнопками − и +. Полосы сверху: приоритетный список за день, все задачи за день и неделю. Внизу — энергия и заметка."], ["Списки", "Первый список — главный. Можно до шести. В режиме изменения: + новый список, ✎ переименовать, ✕ удалить."], ["Добавление задач", "Нажмите «Изменить» и введите название. Выберите: каждый день, 1–6 раз в неделю или только этот день; галочка, счётчик или минуты. Две видимые вместе задачи не могут называться одинаково."], ["Настройки задачи ⚙", "Название, заметка дня, критерий выполнения, список, тип, обычное время, цель, страница или глава, частота, дни недели, метки, экзамен и минимум."], ["Переименование", "Только этот день, с этого дня или вся история."], ["Удаление и скрытие", "В ⚙ можно убрать задачу в этот день, с этого дня, из всех прошлых дней или полностью. Удаление спрашивает дважды. «Скрыть» временно убирает задачу."], ["Порядок", "В режиме изменения нажмите «Расставить», тяните ⠿ внутри списка и нажмите «Готово». Без этого ничего не сдвинется. В плане дня своя кнопка для переноса между блоками."], ["Недельные полосы", "Ежедневная задача считается за каждый показанный день (до 7). Задача 3 раза в неделю — 3. Разовая и недельная сумма — 1. Дни болезни, поездок и щита не считаются."], ["Недельные задачи", "Задача без фиксированных дней учитывается в полосе дня, пока не достигнуто недельное число. Для полного дня не нужна. Для домашки включите в ⚙ «Только когда есть работа»: появятся «Сегодня нечего» и «Всё закончено»."], ["Огоньки", "Большой — первый список, средний — второй, малые — остальные. 20 ступеней цвета: розовый, коралловый, золотой, красный, фиолетовый. Тёмно-фиолетовый — список выполнен."], ["Серия и полный день", "Серия продолжается при хотя бы одной задаче первого списка. Полный день — все его ежедневные задачи выполнены."], ["Минимум", "Для занятых дней. Все задачи видны, но для полного дня нужны только отмеченные для минимума."], ["Щит", "2 в месяц, не накапливаются. Нужна причина. Серия не прерывается."], ["Болезнь / поездка", "Для долгих перерывов. Укажите причину и число дней. Серия не прерывается."], ["Фокус", "Меняет только вид: скрывает все списки, кроме первого. Что нужно сделать, не меняется."], ["План дня", "Занятия и задачи по времени. «Расставить» — перетаскивание только для этого дня. Любой день недели можно спланировать заранее; будущее отмечать нельзя. Обычное время задаётся в ⚙."], ["Закрепление", "В ⚙ «Закрепить на завтра». Разовая задача переносится. Вчерашние пропуски можно закрепить сверху. Закреплённые стоят первыми в своём списке."], ["Страница или глава", "В ⚙ включите отслеживание числа и укажите текущее и, по желанию, конечное."], ["Экзамены", "Добавьте экзамен в режиме изменения, чтобы видеть оставшиеся дни. В ⚙ привяжите повторение."], ["Временные планы", "В «Ещё» задайте название и даты. «Сохранить на потом» хранит задачи и списки для повторного использования. ✕ удаляет."], ["Метки", "Создайте цветные метки в «Ещё», выбирайте до пяти в ⚙."], ["Неделя", "Неделя в виде огонька или луны — выбор в «Ещё». Луна растёт и становится полной, когда всё сделано. Есть сравнение с прошлой неделей."], ["Календарь", "Месяц или год; григорианский, иранский или курдский. Нажмите на день. В иранском и курдском неделя с субботы."], ["Блоки времени", "Часы блоков видны в «Ещё». «Расставить» — менять порядок ⠿. ✎ — название и часы, ✕ — удалить. Переименование сохраняет всё. Удаление действует с сегодняшнего дня."], ["Занятия", "Каждую неделю, между датами или на одну неделю. ✎ меняет название, аудиторию, день и время: на эту неделю, с этой недели или на все. Одно занятие можно перенести на любую дату. «Удалить занятие полностью» убирает его из всех недель."], ["Темы", "Выберите одну из пяти в «Ещё» или нажимайте ◐."], ["Копия и сброс", "Сохраняйте копию вне телефона. Восстановление заменяет всё. Сброс после ввода reset стирает всё, как и очистка данных браузера."], ["Без интернета", "Откройте один раз с интернетом, дальше работает без него."], ["Прошлые версии", "Все 100 последних изменений сохраняются, из старых — каждое 10-е. В «Ещё» каждое изменение хранится 14 дней. Выберите момент и восстановите."], ["Экран изменения", "✎ открывает «Все задачи». «Один день» меняет выбранный день."], ["Домашка", "В ⚙ включите «Только когда есть работа», затем «Сегодня нечего» или «Всё закончено»."], ["Итоги", "В календаре у каждой задачи «Всего» (сумма по всем дням) и «Дней выполнено» за месяц, год и всё время. Например, 5 и 6 дают всего 11 за 2 дня. Минуты переходят в часы, дни и месяцы."], ["Языки", "Язык выбирается вверху «Ещё». Ваши названия и заметки не переводятся."], ["Синхронизация", "Необязательно. В «Ещё» подключите закрытый репозиторий и токен. «Отправить» на одном устройстве, «Получить» на другом. Без слияния. Нужен интернет."]], "fr": [["Aujourd’hui", "Cochez, ou utilisez − et + pour les compteurs et minutes. Les barres montrent la liste prioritaire du jour, toutes les tâches du jour et la semaine. En bas : énergie et note."], ["Listes", "La première liste est la plus importante. Six au maximum. En modification : + nouvelle liste, ✎ renommer, ✕ supprimer."], ["Ajouter des tâches", "Touchez Modifier et saisissez un nom. Choisissez chaque jour, 1 à 6 fois par semaine ou ce jour seulement ; case, compteur ou minutes. Deux tâches visibles ensemble ne peuvent pas avoir le même nom."], ["Réglages ⚙", "Nom, note du jour, critère, liste, type, moment habituel, objectif, page ou chapitre, fréquence, jours, étiquettes, examen et survie."], ["Renommer", "Ce jour seulement, à partir de ce jour, ou tout l’historique."], ["Retirer et masquer", "Dans ⚙, retirez la tâche ce jour, désormais, des jours précédents ou entièrement. Chaque suppression demande deux confirmations. Masquer la met de côté."], ["Ordre", "En modification, touchez Organiser, glissez ⠿ dans la liste puis Terminé. Rien ne bouge sans Organiser. Le plan du jour a son propre bouton pour changer de créneau."], ["Barres de la semaine", "Une tâche quotidienne compte chaque jour affiché (jusqu’à 7). Trois fois par semaine compte 3. Une tâche d’un jour ou un total hebdo compte 1. Maladie, voyage et bouclier sont exclus."], ["Tâches hebdomadaires", "Une tâche sans jours fixes compte dans la barre du jour jusqu’au nombre hebdomadaire. Elle n’est pas requise pour la journée complète. Pour les devoirs, activez « Seulement quand il y a du travail » dans ⚙ : « Rien aujourd’hui » et « Tout terminé » apparaissent."], ["Flammes", "Grande : 1re liste, moyenne : 2e, petites : autres. 20 nuances : rose, corail, or, rouge puis violet. Violet nuit : liste terminée."], ["Série et journée complète", "La série continue avec au moins une tâche de la 1re liste. Journée complète : toutes ses tâches quotidiennes sont faites."], ["Survie", "Pour les jours chargés. Toutes les tâches restent visibles, mais seules celles marquées « survie » comptent pour la journée complète."], ["Bouclier", "2 par mois, non cumulables. Une raison est demandée. La série continue."], ["Maladie / voyage", "Pour les longues absences. Indiquez la raison et le nombre de jours. La série continue."], ["Concentration", "Change seulement l’affichage : masque les listes sauf la première. Ce qu’il faut faire ne change pas."], ["Plan du jour", "Cours et tâches par moment. Organiser permet de glisser pour ce jour seulement. Planifiez n’importe quel jour à l’avance ; le futur ne se coche pas. Le moment habituel se règle dans ⚙."], ["Épingler", "Dans ⚙, épingler pour le lendemain. Une tâche d’un jour est reportée. Les oublis d’hier s’épinglent en haut. Les épinglées restent en tête de leur liste."], ["Page ou chapitre", "Dans ⚙, activez le suivi et saisissez le numéro actuel et la fin éventuelle."], ["Examens", "Ajoutez un examen en modification pour voir les jours restants. Dans ⚙, liez-y des révisions."], ["Plans temporaires", "Dans Plus, donnez un nom et des dates. « Garder pour plus tard » conserve tâches et listes pour les réutiliser. ✕ supprime."], ["Étiquettes", "Créez-les dans Plus, choisissez-en jusqu’à cinq dans ⚙."], ["Semaine", "La semaine en flamme ou en lune, au choix dans Plus. La lune se remplit et devient pleine quand tout est fait. Comparaison avec la semaine passée."], ["Calendrier", "Mois ou année ; grégorien, iranien ou kurde. Touchez un jour. En iranien et kurde, la semaine commence samedi."], ["Créneaux", "Les heures s’affichent dans Plus. Organiser permet de réordonner avec ⠿. ✎ pour le nom et les heures, ✕ pour supprimer. Renommer garde tout. Supprimer vaut dès aujourd’hui."], ["Cours", "Chaque semaine, entre deux dates ou une seule semaine. ✎ change le nom, la salle, le jour et l’heure : cette semaine, à partir de cette semaine ou toutes. Un cours peut être déplacé à n’importe quelle date. « Supprimer définitivement » l’enlève de toutes les semaines."], ["Thèmes", "Cinq thèmes dans Plus, ou touchez ◐."], ["Sauvegarde et réinitialisation", "Gardez une sauvegarde hors du téléphone. Restaurer remplace tout. Réinitialiser (reset) efface tout, comme effacer les données du navigateur."], ["Hors ligne", "Ouvrez une fois avec internet, ensuite cela fonctionne sans."], ["Versions précédentes", "Les 100 derniers changements sont tous gardés ; avant, un sur 10. Dans Plus, chaque changement est gardé 14 jours. Choisissez un moment et restaurez."], ["Écran de modification", "✎ ouvre « Toutes les tâches ». « Un seul jour » modifie le jour choisi."], ["Devoirs", "Dans ⚙, activez « Seulement quand il y a du travail », puis « Rien aujourd’hui » ou « Tout terminé »."], ["Totaux", "Dans Calendrier, chaque tâche affiche Total (somme de tous les jours) et Jours réussis, par mois, année et depuis le début. 5 puis 6 donne Total 11 sur 2 jours. Les minutes deviennent heures, jours et mois."], ["Langues", "La langue se choisit en haut de Plus. Vos noms et notes ne sont pas traduits."], ["Synchronisation", "Facultatif. Dans Plus, connectez un dépôt privé et un jeton. Envoyer sur un appareil, Recevoir sur l’autre. Sans fusion. Internet requis."]], "ku": [["Îro", "Nîşan bike an bi − û + hejmar û deqeyan biguherîne. Barên jorîn lîsteya pêşîn a îro, hemû karên îro û vê hefteyê nîşan didin. Li jêr enerjî û nîşe hene."], ["Lîste", "Lîsteya yekem ya girîng e. Heta şeş lîste. Di guhertinê de: + lîsteya nû, ✎ nav biguherîne, ✕ jê bibe."], ["Zêdekirina karan", "Li Biguherîne bixe û nav binivîse. Her roj, heftê 1–6 car an tenê vê rojê hilbijêre; qutî, hejmarker an deqe. Du karên li cem hev nabe heman nav bin."], ["Mîhengên karî ⚙", "Nav, nîşeya rojê, pîvana qedandinê, lîste, cure, dema asayî, armanc, rûpel an beş, car, rojên hefteyê, etîket, ezmûn û kêmtirîn."], ["Guhertina navî", "Tenê vê rojê, ji vê rojê pê ve, an hemû dîrok."], ["Rakirin û veşartin", "Di ⚙ de karî vê rojê, ji niha pê ve, ji rojên berê an bi temamî rake. Her jêbirin du caran dipirse. «Veşêre» wî datîne aliyekî."], ["Rêz", "Di guhertinê de li «Rêz bike» bixe, ⠿ di nav lîsteyê de bikişîne, paşê «Rêzkirin qediya». Bêyî wê tiştek naleqe. Di plana rojê de jî bişkoka xwe heye."], ["Barên hefteyê", "Karê rojane her roj carekê tê hejmartin (heta 7). Heftê sê car 3 ye. Karê rojekê û berhevoka heftane 1 ye. Rojên nexweşî, rêwîtî û mertalê nayên hejmartin."], ["Karên heftane", "Karê bê rojên diyar di barê rojê de tê hejmartin heta hejmara heftane temam bibe. Ji bo roja temam ne pêwîst e. Ji bo spartekan di ⚙ de «Tenê dema kar hebe» veke: «Îro tiştek tune» û «Hemû qediya» derdikevin."], ["Agir", "Mezin lîsteya yekem, navîn ya duyem, biçûk yên din. 20 astên rengan: pembe, mercanî, zêrîn, sor û mor. Morê tarî: ew lîste qediya."], ["Rêz û roja temam", "Rêz bi kêmî karekî ji lîsteya yekem didome. Roja temam: hemû karên wê yên rojane qediyane."], ["Kêmtirîn", "Ji bo rojên mijûl. Hemû kar xuya dimînin, lê ji bo roja temam tenê yên nîşankirî pêwîst in."], ["Mertal", "Mehê 2 heb, li ser hev nayên zêdekirin. Sedem pêwîst e. Rêz naşkê."], ["Nexweşî / rêwîtî", "Ji bo navberên dirêj. Sedem û hejmara rojan bide. Rêz naşkê."], ["Baldarî", "Tenê dîtinê diguherîne: ji bilî lîsteya yekem hemûyan vedişêre. Ya ku divê bikî naguhere."], ["Plana rojê", "Ders û kar li gorî demê. Bi «Rêz bike» tenê ji bo wê rojê bikişîne. Her roja hefteyê berê plan bike; rojên pêş nayên nîşankirin. Dema asayî di ⚙ de ye."], ["Asêkirin", "Di ⚙ de ji bo roja din asê bike. Karê rojekê tê veguhastin. Yên duh mayî ji jor asê bike. Yên asêkirî li serê lîsteya xwe dimînin."], ["Rûpel an beş", "Di ⚙ de şopandina hejmarê veke, hejmara niha û dawiyê binivîse."], ["Ezmûn", "Di guhertinê de ezmûnekê zêde bike da rojên mayî bibînî. Di ⚙ de dubarekirinê pê ve girê bide."], ["Planên demkî", "Di Zêdetir de nav û dîrok bide. «Ji bo paşê tomar bike» kar û lîsteyan diparêze da dîsa bi kar bînî. ✕ jê dibe."], ["Etîket", "Di Zêdetir de çêke, di ⚙ de heta pênc hilbijêre."], ["Hefte", "Hefteyê wek pêt an heyv bibîne; di Zêdetir de hilbijêre. Heyv tijî dibe û dema hemû armanc qediyan temam e. Berawirdî hefteya borî jî heye."], ["Salname", "Meh an sal; Mîladî, Îranî an Kurdî. Li rojekê bixe. Di Îranî û Kurdî de hefte bi Şemiyê dest pê dike."], ["Beşên demê", "Saetên beşan di Zêdetir de xuya ne. Li «Rêz bike» bixe û bi ⠿ rêz bike. ✎ nav û saet, ✕ jêbirin. Guhertina nav her tiştî diparêze. Jêbirin ji îro ve ye."], ["Ders", "Her hefte, di navbera du dîrokan de, an hefteyekê. ✎ nav, ode, roj û demê diguherîne: ev hefte, ji vê heftê pê ve, an hemû. Dersek dikare biçe her dîrokê. «Dersê bi temamî jê bibe» wê ji hemû hefteyan radike."], ["Tema", "Di Zêdetir de yek ji pênc temayan hilbijêre an li ◐ bixe."], ["Paşgir û sazkirin", "Paşgirê li derveyî telefonê biparêze. Vegerandin her tiştî diguherîne. Piştî nivîsandina reset her tişt tê jêbirin, wek paqijkirina daneyên gerokê."], ["Bê înternet", "Carekê bi înternetê veke, paşê bê wê dixebite."], ["Guhertoyên berê", "100 guhertinên dawî hemû tên parastin; ji yên kevn ji her 10 yek. Di Zêdetir de her guhertin 14 rojan tê parastin. Demekê hilbijêre û vegerîne."], ["Ekrana guhertinê", "✎ «Hemû kar» vedike. «Rojek» roja hilbijartî diguherîne."], ["Spartek", "Di ⚙ de «Tenê dema kar hebe» veke, paşê «Îro tiştek tune» an «Hemû qediya»."], ["Berhevok", "Di Salnameyê de her kar «Bi giştî» (berhevoka hemû rojan) û «Rojên qediyayî» ji bo meh, sal û hemû demê nîşan dide. Mînak 5 û 6 dibin 11 di 2 rojan de. Deqe dibin saet, roj û meh."], ["Ziman", "Ziman li serê Zêdetir tê hilbijartin. Nav û nîşeyên te nayên wergerandin."], ["Hevdemkirin", "Ne mecbûrî. Di Zêdetir de depoyeke taybet û tokenê girêde. Li amûrekê «Bişîne», li ya din «Bistîne». Nayê tevlihevkirin. Înternet divê."]], "ckb": [["ئەمڕۆ", "نیشانە بکە یان بە − و + ژمێرەر و خولەک بگۆڕە. هێڵەکانی سەرەوە لیستی پێشینەی ئەمڕۆ، هەموو کارەکانی ئەمڕۆ و ئەم هەفتەیە پیشان دەدەن. لە خوارەوە وزە و تێبینی هەیە."], ["لیستەکان", "لیستی یەکەم گرنگترینە. تا شەش لیست. لە دەستکاریدا: + لیستی نوێ، ✎ گۆڕینی ناو، ✕ سڕینەوە."], ["زیادکردنی کار", "دەست لە دەستکاری بدە و ناو بنووسە. هەموو ڕۆژ، هەفتەی 1–6 جار یان تەنها ئەم ڕۆژە؛ نیشان، ژمێرەر یان خولەک. دوو کاری پێکەوە نابێت هەمان ناویان هەبێت."], ["ڕێکخستنی کار ⚙", "ناو، تێبینی ڕۆژ، پێوەری تەواوبوون، لیست، جۆر، کاتی ئاسایی، ئامانج، لاپەڕە یان بەش، دووبارەبوونەوە، ڕۆژانی هەفتە، تاگ، تاقیکردنەوە و کەمترین."], ["گۆڕینی ناو", "تەنها ئەم ڕۆژە، لەم ڕۆژە بەدواوە، یان هەموو مێژوو."], ["لابردن و شاردنەوە", "لە ⚙ کارەکە لەم ڕۆژە، لەمەودوا، لە ڕۆژانی پێشوو یان بە تەواوی لاببە. هەر سڕینەوەیەک دوو جار دەپرسێت. «شاردنەوە» دایدەنێت."], ["ڕیزبەندی", "لە دەستکاریدا «ڕێکخستن» دابگرە، ⠿ لەناو لیست ڕابکێشە و پاشان «ڕێکخستن تەواو». بەبێ ئەوە هیچ ناجوڵێت. پلانی ڕۆژیش دوگمەی خۆی هەیە."], ["هێڵی هەفتە", "کاری ڕۆژانە هەر ڕۆژێک جارێک دەژمێردرێت (تا 7). سێ جار لە هەفتەدا 3ە. کاری یەکڕۆژە و کۆی هەفتانە 1ە. ڕۆژانی نەخۆشی، گەشت و قەڵغان ناژمێردرێن."], ["کاری هەفتانە", "کاری بێ ڕۆژی دیاریکراو لە هێڵی ڕۆژدا دەژمێردرێت تا ژمارەی هەفتانە تەواو دەبێت. بۆ ڕۆژی تەواو پێویست نییە. بۆ ئەرکی ماڵەوە لە ⚙ «تەنها کاتێک کار هەبێت» چالاک بکە: «ئەمڕۆ هیچ نییە» و «هەمووی تەواو بوو» دەردەکەون."], ["ئاگرەکان", "گەورە لیستی یەکەم، مامناوەند دووەم، بچووک ئەوانی تر. 20 قۆناغی ڕەنگ: پەمەیی، مەرجانی، زێڕین، سوور و مۆر. مۆری تۆخ واتە ئەو لیستە تەواو بوو."], ["زنجیرە و ڕۆژی تەواو", "زنجیرە بە لانیکەم یەک کاری لیستی یەکەم بەردەوام دەبێت. ڕۆژی تەواو واتە هەموو کارە ڕۆژانەکانی کراون."], ["کەمترین", "بۆ ڕۆژی قەرەباڵغ. هەموو کارەکان دیارن، بەڵام بۆ ڕۆژی تەواو تەنها دیاریکراوەکان پێویستن."], ["قەڵغان", "مانگی 2 دانە و کۆنابنەوە. هۆکار پێویستە. زنجیرە ناپچڕێت."], ["نەخۆشی / گەشت", "بۆ دابڕانی درێژ. هۆکار و ژمارەی ڕۆژ بدە. زنجیرە ناپچڕێت."], ["سەرنج", "تەنها بینین دەگۆڕێت: هەموو لیستەکان جگە لە یەکەم دەشارێتەوە. ئەوەی دەبێت بیکەیت ناگۆڕێت."], ["پلانی ڕۆژ", "وانە و کار بەپێی کات. بە «ڕێکخستن» تەنها بۆ ئەو ڕۆژە ڕایانبکێشە. هەر ڕۆژێکی هەفتە پێشوەخت پلان بکە؛ داهاتوو نیشان ناکرێت. کاتی ئاسایی لە ⚙ە."], ["هەڵواسین", "لە ⚙ بۆ ڕۆژی دواتر هەڵیبواسە. کاری یەکڕۆژە دەگوازرێتەوە. بەجێماوەکانی دوێنێ لە سەرەوە هەڵبواسە. هەڵواسراوەکان لە سەرەوەی لیستی خۆیان دەمێننەوە."], ["لاپەڕە یان بەش", "لە ⚙ تۆمارکردنی ژمارە چالاک بکە و ژمارەی ئێستا و کۆتایی بنووسە."], ["تاقیکردنەوە", "لە دەستکاریدا زیادی بکە تا ڕۆژە ماوەکان ببینیت. لە ⚙ پێداچوونەوەی پێوە ببەستە."], ["پلانی کاتی", "لە «زیاتر» ناو و بەروار بدە. «پاشەکەوت بۆ دواتر» کار و لیستەکان دەهێڵێتەوە بۆ دووبارە بەکارهێنان. ✕ دەیسڕێتەوە."], ["تاگەکان", "لە «زیاتر» دروستیان بکە و لە ⚙ تا پێنج هەڵبژێرە."], ["هەفتە", "هەفتە وەک ئاگر یان مانگ ببینە؛ لە «زیاتر» هەڵیبژێرە. مانگ پڕ دەبێت و کاتێک هەموو ئامانجەکان تەواو بوون چواردەیە. بەراورد لەگەڵ هەفتەی پێشوو."], ["ساڵنامە", "مانگ یان ساڵ؛ زایینی، ئێرانی یان کوردی. دەست لە ڕۆژێک بدە. لە ئێرانی و کوردی هەفتە لە شەممەوە دەستپێدەکات."], ["بەشەکانی کات", "کاتژمێری بەشەکان لە «زیاتر» دیارە. «ڕێکخستن» دابگرە و بە ⠿ ڕیزیان بکە. ✎ ناو و کات، ✕ سڕینەوە. گۆڕینی ناو هەموو شتێک دەهێڵێتەوە. سڕینەوە لە ئەمڕۆوەیە."], ["وانەکان", "هەموو هەفتە، لە نێوان دوو بەروار، یان یەک هەفتە. ✎ ناو، ژوور، ڕۆژ و کات دەگۆڕێت: ئەم هەفتەیە، لەم هەفتەیەوە، یان هەموو. یەک وانە دەتوانرێت بگوازرێتەوە بۆ هەر بەروارێک. «سڕینەوەی تەواوی وانە» لە هەموو هەفتەکان لایدەبات."], ["ڕووکار", "لە «زیاتر» یەکێک لە پێنج هەڵبژێرە یان دەست لە ◐ بدە."], ["پاشەکەوت و ڕیسێت", "پاشەکەوت لە دەرەوەی مۆبایل هەڵبگرە. گەڕاندنەوە هەموو شتێک دەگۆڕێت. دوای نووسینی reset هەموو شتێک دەسڕدرێتەوە، وەک پاککردنەوەی داتای وێبگەڕ."], ["بێ ئینتەرنێت", "جارێک بە ئینتەرنێت بیکەرەوە، دواتر بەبێ ئەوە کار دەکات."], ["وەشانەکانی پێشوو", "١٠٠ گۆڕانکاریی دوایی هەموویان دەمێنن؛ لە کۆنەکان لە هەر ١٠ یەک. لە «زیاتر» هەر گۆڕانکارییەک 14 ڕۆژ دەمێنێتەوە. کاتێک هەڵبژێرە و بیگەڕێنەوە."], ["شاشەی دەستکاری", "✎ «هەموو کارەکان» دەکاتەوە. «یەک ڕۆژ» ڕۆژی هەڵبژێردراو دەگۆڕێت."], ["ئەرکی ماڵەوە", "لە ⚙ «تەنها کاتێک کار هەبێت» چالاک بکە، پاشان «ئەمڕۆ هیچ نییە» یان «هەمووی تەواو بوو»."], ["کۆی گشتی", "لە ساڵنامە هەر کارێک «کۆ» (کۆی هەموو ڕۆژەکان) و «ڕۆژانی تەواوکراو» بۆ مانگ، ساڵ و هەموو کات پیشان دەدات. بۆ نموونە 5 و 6 دەبێتە کۆی 11 لە 2 ڕۆژ. خولەک دەبێتە کاتژمێر، ڕۆژ و مانگ."], ["زمانەکان", "زمان لە سەرەوەی «زیاتر» هەڵبژێرە. ناو و تێبینییەکانت وەرناگێڕدرێن."], ["هاوکاتکردن", "ئارەزوومەندانە. لە «زیاتر» کۆگایەکی تایبەت و تۆکن ببەستەوە. لە ئامێرێک «ناردن» و لەوی تر «وەرگرتن». تێکەڵ ناکرێت. ئینتەرنێتی دەوێت."]]};
+const helpView=()=>`<h2>How it works</h2>${(HELPX[lang()]||HELP).map(([t,x])=>`<details class="row panel" ${lang()=='en'?'':'translate="no"'}><summary><b>${t}</b></summary><p>${x}</p></details>`).join('')}`;
+
+function render(){document.documentElement.dataset.t=S.theme;m.innerHTML={today:todayView,week:weekView,cal:calView,classes:classView,more:moreView,help:helpView}[view]();
+ document.querySelectorAll('nav button').forEach(b=>b.className=b.dataset.v==view?'sel':'');
+ if(view=='today'&&cur()>today())m.querySelectorAll('[data-chk],[data-num],[data-page],[data-a=step],[data-a=energy]').forEach(e=>e.disabled=true);
+ translate(m);chrome();
+ const bars=[...m.querySelectorAll('[data-bar]')];if(bars.length){m.offsetWidth;for(const b of bars){b.style.width=b.dataset.w+'%';widths[b.dataset.bar]=+b.dataset.w}}}
+
+/* ---------- actions ---------- */
+function shields(k){const p=P(date(k));return 2-Object.keys(S.days).filter(x=>{const q=P(date(x));return q.y==p.y&&q.m==p.m&&S.days[x].shield}).length}
+function celebrate(){try{navigator.vibrate?.([60,40,120])}catch(e){}try{const A=new (window.AudioContext||window.webkitAudioContext)();[660,880,1320].forEach((f,n)=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g).connect(A.destination);o.start(A.currentTime+n*.12);o.stop(A.currentTime+n*.12+.11)});setTimeout(()=>A.close(),900)}catch(e){}}
+const full=k=>{const r=ratio(k,MAIN);return r.all>0&&r.n==r.all};
+function change(f){const k=cur(),before=full(k);put(k,f);save();render();if(S.sound&&!before&&full(k))celebrate()}
+function setValue(id,v){const i=S.items.find(x=>x.id==id);change(d=>{d.v[id]=Math.max(0,Math.floor(v)||0);map(d,'goal')[id]=(i.num&&!i.weekly&&i.target)||1})}
+function erase(id,when){const keys=Object.keys(S.days).filter(when);for(const a of keys){const d=S.days[a];for(const n of['v','goal','pin','memo','defs','names','page','skip','none','time','ord'])delete d[n]?.[id]}for(const a of keys)S.days[a].ok=complete(a)}
+function savePlan(p,old){const last=p.end<today()?p.end:today()>p.start?today():p.start;
+ const lists=S.lists.filter(l=>(!l.plan||l.plan==p.id)&&!l.hidden?.[p.id]&&(!l.until||l.until>last)).map(l=>({id:l.id,name:l.planNames?.[p.id]||l.name,own:l.plan==p.id}));
+ const items=S.items.filter(i=>i.plan==p.id&&!i.only&&(!i.until||i.until>last)).map(({plan,from,until,finished,pauses,hist,id,...i})=>({...i}));
+ const copy={id:old?.id||uid('s'),name:p.name,lists,items};if(old)Object.assign(old,copy);else S.saved.push(copy)}
+function usePlan(saved,plan,start){const to={};for(const x of saved.lists){const l=S.lists.find(a=>a.id==x.id&&!a.plan&&!a.until);
+  if(l&&!x.own){to[x.id]=l.id;if(x.name!=l.name)(l.planNames||(l.planNames={}))[plan]=x.name}else{const id=uid('l');S.lists.push({id,name:x.name,plan});to[x.id]=id}}
+ for(const l of S.lists)if(!l.plan&&!l.until&&l.id!=MAIN&&!saved.lists.some(x=>x.id==l.id))(l.hidden||(l.hidden={}))[plan]=true;
+ S.items.push(...saved.items.map(i=>({...JSON.parse(JSON.stringify(i)),id:uid('c'),g:to[i.g]||MAIN,plan,from:start,pauses:[]})))}
+function commit(){save();for(const k of [today(),cur()])if(S.days[k])S.days[k].ok=complete(k);save();render()}
+function pin(id,k){const i=S.items.find(x=>x.id==id);if(i.only&&!exists(i,k))i.also=[...(i.also||[]),k];put(k,d=>map(d,'pin')[id]=1)}
+const ask=t=>prompt(t)?.trim();
+function exportData(){const a=document.createElement('a');S.backup=Date.now();a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'studyflow',...S})],{type:'application/json'}));a.download='studyflow-backup-'+today()+'.json';a.click();save();setTimeout(render)}
+const idOk=x=>typeof x=='string'&&/^\w+$/.test(x),dayOk=x=>/^\d{4}-\d\d-\d\d$/.test(x),str=x=>typeof x=='string';
+function valid(n){const a=x=>x===undefined||Array.isArray(x);return n&&typeof n.days=='object'&&Array.isArray(n.items)&&[n.lists,n.exams,n.classes,n.plans,n.tags].every(a)
+ &&n.items.every(i=>idOk(i.id)&&str(i.name)&&idOk(i.g)&&(!i.num||typeof i.num=='number')&&(i.tags||[]).every(idOk))
+ &&(n.lists||[]).every(l=>idOk(l.id)&&str(l.name))&&(n.exams||[]).every(e=>(!e.id||idOk(e.id))&&str(e.name)&&dayOk(e.date))
+ &&(n.classes||[]).every(c=>idOk(c.id)&&str(c.name))&&(n.blocks===undefined||(Array.isArray(n.blocks)&&n.blocks.every(b=>str(b.name))))&&(n.plans||[]).every(p=>idOk(p.id)&&str(p.name)&&dayOk(p.start)&&dayOk(p.end))
+ &&(n.tags||[]).every(t=>idOk(t.id)&&str(t.name)&&TAGC[t.c])&&Object.keys(n.days).every(dayOk)}
+async function importData(f){let n;try{n=JSON.parse(await f.text());if(!valid(n))throw 0}catch(e){return alert('This is not a StudyFlow backup file.')}
+ if(n.v>VERSION&&!confirm('This backup is from a newer StudyFlow. Some things may not show. Continue?'))return;
+ if(!sure('Replace everything in the app with this backup?'))return;delete n.app;S=migrate(n);datedClasses();save();widths={};render()}
+
+const A={
+ open:x=>{open=open==x.id?null:x.id},
+ theme:x=>{S.theme=x.v2;save()},
+ unpin:x=>{const k=cur(),i=S.items.find(a=>a.id==x.id);if(i.also&&!(day(k).v[i.id]>0))i.also=i.also.filter(a=>a!=k);put(k,d=>delete map(d,'pin')[x.id]);save()},
+ reset:()=>{if($('r-word').value.trim().toLowerCase()!='reset'){alert('Type reset in the box to confirm.');return true}
+  if(!confirm('Erase everything? Without a backup this cannot be undone.'))return true;
+  try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'_before_v2')}catch(e){}
+  const theme=S.theme,language=S.lang;wipeHistory();localStorage.removeItem(SKEY);versions=null;S=fresh();S.theme=theme;S.lang=language;S.since=Date.now();S.last=shown=today();sel=null;view='today';open=null;edit=false;widths={};mon=date(shown);save()},
+ step:x=>{setValue(x.id,(day(cur()).v[x.id]||0)+ +x.by);return true},
+ wd:(x,b)=>{b.setAttribute('aria-pressed',b.classList.toggle('sel'));return true},
+ tg:(x,b)=>{if(!b.classList.contains('sel')&&m.querySelectorAll('[data-tag].sel').length>=5)return true;b.classList.toggle('sel');return true},
+ save:x=>{const i=S.items.find(a=>a.id==x.id),k=cur(),val=id=>$(id)?.value.trim(),num=id=>Math.max(0,Math.floor(+val(id))||0);
+  const oldName=nameOn(i,k,day(k)),name=val('s-name')||oldName,oldPage=pageNow(i,k),page=num('s-page');
+  if(name!=oldName&&taskTaken(name,k,i.id)){duplicate();return true}
+  if(name!=oldName){const scope=val('s-scope');
+   if(scope=='all'){i.name=name;delete i.hist;Object.values(S.days).forEach(d=>delete d.names?.[i.id])}
+   else if(scope=='future'){i.hist=[...(i.hist||[]).filter(h=>h.from<k),{from:k,name}];Object.entries(S.days).forEach(([a,d])=>{if(a>=k)delete d.names?.[i.id]})}
+   else put(k,d=>map(d,'names')[i.id]=name)}
+  put(k,d=>{if($('s-memo'))map(d,'memo')[i.id]=val('s-memo');if($('s-dayd'))map(d,'defs')[i.id]=val('s-dayd');if(page!=oldPage)map(d,'page')[i.id]=page});
+  i.open=$('s-open').checked;
+  if($('s-from')&&val('s-from')!=dv(i.from||'')){const from=readDate('s-from');if(val('s-from')&&!from){alert('Check the dates.');return true}
+   if(!from)delete i.from;else{const before=Object.keys(S.days).filter(a=>a<from);
+    if(!sure('Remove this task from every day before this date? Its past ticks are deleted.'))return true;
+    for(const a of before){const d=S.days[a];for(const n of['v','goal','pin','memo','defs','names','page','skip','none','time','ord'])delete d[n]?.[i.id];d.ok=complete(a)}
+    i.from=from;for(const a of before)S.days[a].ok=complete(a)}}
+  const type=+val('s-type'),retype=type!=(i.num||0);
+  if(val('s-time')!=(i.time||''))delete S.days[k]?.time?.[i.id];
+  i.def=val('s-def');i.g=val('s-list');i.time=val('s-time');i.track=$('s-track').checked;i.total=num('s-total');i.core=$('s-core').checked;
+  if($('s-target')){i.target=num('s-target')||1;for(const a of [today(),k])if(S.days[a]?.goal)S.days[a].goal[i.id]=i.target}
+  if($('s-exam'))i.exam=val('s-exam');
+  if(!i.only){i.weekly=num('s-weekly');i.days=[...m.querySelectorAll('[data-wd].sel')].map(e=>+e.dataset.wd)}
+  if(S.tags.length)i.tags=[...m.querySelectorAll('[data-tag].sel')].map(e=>e.dataset.tag);
+  if(retype){const kind=!!type!=!!i.num;
+   for(const d of Object.values(S.days))if(d.v[i.id]!=null)map(d,'goal')[i.id]=goal(d,i);
+   if(type)i.num=type;else delete i.num;if(kind){i.weekly=0;delete i.target;commit();alert('Type changed. Set its goals again if you need them.');return true}}
+  open=null;commit();return true},
+ pin:x=>{const k=shift(cur(),1);pin(x.id,k);save();alert('Pinned for '+fmt(k));open=null},
+ pinhere:x=>{pin(x.id,cur());save()},
+ before:x=>{const i=S.items.find(a=>a.id==x.id),k=cur();if(!sure('Remove this task from every day before this date? Its past ticks are deleted.'))return true;erase(i.id,a=>a<k);i.from=k;open=null;commit();return true},
+ wipe:x=>{if(!sure('Delete this task completely, from all days, with its ticks?'))return true;erase(x.id,()=>true);S.items=S.items.filter(i=>i.id!=x.id);open=null;commit();return true},
+ skip:x=>{if(!sure('Remove from this day only?'))return true;put(cur(),d=>{map(d,'skip')[x.id]=1;delete d.v[x.id]});open=null;commit();return true},
+ end:x=>{if(!sure('Remove from this day onward? Earlier days keep it.'))return true;const i=S.items.find(a=>a.id==x.id),k=cur();i.until=k;Object.entries(S.days).forEach(([a,d])=>{if(a>=k)delete d.v[i.id]});open=null;commit();return true},
+ pause:x=>{const i=S.items.find(a=>a.id==x.id);i.pauses=[...(i.pauses||[]),[cur(),null]];open=null;commit();return true},
+ resume:x=>{const i=S.items.find(a=>a.id==x.id),k=cur();i.pauses=(i.pauses||[]).map(([a,b])=>k>=a&&(!b||k<b)?[a,k]:[a,b]);commit();return true},
+ nowork:x=>{put(cur(),d=>{map(d,'skip')[x.id]=1;map(d,'none')[x.id]=1;delete d.v[x.id]});commit();return true},
+ haswork:x=>{put(cur(),d=>{delete d.skip?.[x.id];delete d.none?.[x.id]});commit();return true},
+ finish:x=>{if(!confirm('All finished? It stays in your history and stops showing from tomorrow.'))return true;const i=S.items.find(a=>a.id==x.id),k=cur();put(k,d=>{d.v[i.id]=Math.max(d.v[i.id]||0,goal(d,i))});i.finished=k;if(!i.only)i.until=shift(k,1);commit();return true},
+ unfinish:x=>{const i=S.items.find(a=>a.id==x.id);put(cur(),d=>delete d.v[i.id]);delete i.finished;delete i.until;commit();return true},
+ again:x=>{const i=S.items.find(a=>a.id==x.id),t=today();if(i.until<t)i.pauses=[...(i.pauses||[]),[i.until,t]];delete i.until;delete i.finished;commit();return true},
+ ycon:()=>{const repo=$('y-repo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/(\.git)?\/*$/,''),token=$('y-token').value.trim();if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token){alert('Enter the repository as name/repository, and the token.');return true}syncPut({repo,token})},
+ ysend:()=>{syncSend();return true},yget:()=>{syncFetch();return true},
+ yoff:()=>{if(!confirm('Disconnect? The token is removed from this device. Your data stays.'))return true;localStorage.removeItem(SKEY)},
+ vshow:()=>{loadVersions();return true},
+ vrestore:x=>{if(sure('Go back to this version? Every change made after it is undone.'))restoreVersion(+x.t);return true},
+ pic:x=>{S.moon=x.m=='1';save()},
+ add:()=>{const name=$('new').value.trim();if(!name)return true;if(taskTaken(name,cur())){duplicate();return true}const i={id:uid('c'),name,g:$('to').value},step=+$('type').value;if(step)i.num=step;
+  const often=$('when').value;if(often=='day')i.only=cur();else{i.from=cur();i.plan=planId(cur());if(+often)i.weekly=+often}S.items.push(i);commit();return true},
+ xadd:()=>{const name=$('xname').value.trim(),v=readDate('xdate');if(!name||!v){alert('Enter a name and a date.');return true}S.exams.push({id:uid('e'),name,date:v});save()},
+ xdel:x=>{if(sure('Delete this countdown?')){S.exams=S.exams.filter(e=>e.id!=x.id);save()}},
+ energy:x=>{change(d=>d.energy=d.energy==x.e?'':x.e);const d=day(cur());if(d.energy=='Low'&&!d.survival&&S.items.some(i=>i.core)&&confirm('Low energy. Turn on Survival mode for this day?'))change(d=>d.survival=true);return true},
+ surv:()=>{if(!sel)S.survival=!day(cur()).survival;change(d=>d.survival=!d.survival);return true},
+ shield:()=>{const k=cur(),d=day(k);if(d.shield){if(confirm('Remove the shield from this day?'))change(d=>delete d.shield);return true}
+  if(shields(k)<1){alert('No shields left this month.');return true}const why=ask(`Use a shield (${shields(k)} left). Why?`);if(why)change(d=>d.shield=why);return true},
+ away:()=>{const k=cur();if(day(k).pause){if(confirm('Remove sick / travel from this day?'))change(d=>{delete d.pause});return true}
+  const why=ask('Why? (sick, travelling, no place to study...)');if(!why)return true;const n=Math.min(60,Math.max(1,parseInt(prompt('For how many days, starting on this day?','1'))||0));if(!n)return true;
+  for(let j=0;j<n;j++)put(shift(k,j),d=>d.pause=why);save()},
+ focus:()=>{S.focus=!S.focus;save()},bytime:()=>{S.byTime=!S.byTime;arrange=false;save()},
+ arrange:()=>{arrange=!arrange;open=null},
+ planday:x=>{sel=x.k==today()?null:x.k;open=null},
+ eall:()=>{arrange=false;editAll=true;sel=null;open=null},eday:()=>{arrange=false;editAll=false;open=null},
+ edit:()=>{edit=!edit;editAll=edit&&!sel;arrange=false;open=null},back:()=>{sel=null;open=null},
+ restore:()=>{change(d=>{delete d.skip;delete d.names});return true},
+ newlist:()=>{const n=ask('List name');if(!n)return true;if(listTaken(n)){duplicate();return true}S.lists.push({id:uid('l'),name:n,plan:planId(cur())});save()},
+ lren:x=>{const l=S.lists.find(a=>a.id==x.id),k=cur(),n=prompt('List name',lname(l,k))?.trim();if(!n)return true;if(listTaken(n,l.id)){duplicate();return true}
+  const pl=planId(k);if(pl&&!l.plan)(l.planNames||(l.planNames={}))[pl]=n;else l.name=n;save()},
+ ldel:x=>{const k=cur(),pl=planId(k),l=S.lists.find(a=>a.id==x.id);
+  if(!sure(pl?'Delete this list and its tasks in this temporary plan only?':'Delete this list and its tasks from this day onward? Earlier days are kept.'))return true;
+  if(pl){if(!l.plan)(l.hidden||(l.hidden={}))[pl]=true;else l.until=k;S.items.filter(i=>i.g==x.id&&i.plan==pl).forEach(i=>i.until=k);S.items=S.items.filter(i=>!(i.g==x.id&&i.only>=k&&planId(i.only)==pl))}
+  else{l.until=k;S.items.filter(i=>i.g==x.id&&!i.plan).forEach(i=>{if(!i.only)i.until=k});S.items=S.items.filter(i=>!(i.g==x.id&&i.only>=k))}
+  commit();return true},
+ day:x=>{sel=x.k==today()?null:x.k;view='today';open=null},
+ month:()=>{yearView=false},year:()=>{yearView=true},kurd:()=>{S.persian=true;S.kurdish=true;mon=date(today());save()},
+ greg:()=>{S.persian=false;S.kurdish=false;mon=date(today());save()},iran:()=>{S.persian=true;S.kurdish=false;mon=date(today());save()},
+ mv:x=>{mon=addMonths(mon,+x.by*(yearView?12:1))},gom:x=>{mon=addMonths(mon,+x.m-P(mon).m);yearView=false},
+ cadd:()=>{const v=id=>$(id).value.trim();if(!v('c-name')){alert('Enter a class name.');return true}
+  const ks=weekKeys(cweek||today()),day=+v('c-day'),c={id:uid('k'),name:v('c-name'),room:v('c-room'),day,time:v('c-time')||blockOf(v('c-start')),start:v('c-start'),end:v('c-end')};
+  if(v('c-keep')=='week')c.date=ks.find(k=>date(k).getDay()==day);
+  else{const from=readDate('c-from'),to=readDate('c-to');if((v('c-from')&&!from)||(v('c-to')&&!to)||(to&&to<(from||today()))){alert('Check the dates.');return true}c.from=from||today();if(to)c.until=shift(to,1)}S.classes.push(c);save()},
+ cweek:x=>{cweek=shift(cweek||today(),+x.by);copen=null},
+ copen:x=>{copen=copen==x.id+x.k?null:x.id+x.k},
+ csave:x=>{const c=S.classes.find(a=>a.id==x.id),v=id=>$(id).value.trim(),k=x.k,old={...c,...c.over?.[k]};if(!v('e-name')){alert('Enter a class name.');return true}
+  const n={name:v('e-name'),room:v('e-room'),time:v('e-time'),start:v('e-start'),end:v('e-end')};if(n.start&&n.start!=(old.start||''))n.time=blockOf(n.start);
+  const day=+v('e-day'),exact=readDate('e-date');if(v('e-date')&&!exact){alert('Check the dates.');return true}
+  let from,to;if(!c.date){from=readDate('e-from');to=readDate('e-to');if((v('e-from')&&!from)||(v('e-to')&&!to)||(from&&to&&to<from)){alert('Check the dates.');return true}}
+  const oldFrom=c.date?'':series(c)[0].from||'',oldTo=c.date?'':lastDay(c);
+  const inWeek=a=>weekKeys(a).find(q=>date(q).getDay()==day);
+  for(const a of [k,old.to||k]){const plan=S.days[a]?.time;if(plan&&(n.time!=(old.time||'')||n.start!=(old.start||'')))delete plan[c.id]}
+  if(c.date){const moved=exact&&exact!=c.date?exact:day!=date(c.date).getDay()?inWeek(c.date):c.date;Object.assign(c,n,{date:moved,day:date(moved).getDay()})}
+  else{const scope=v('e-scope');
+   const once=exact||(scope=='week'?inWeek(old.to||k):'');
+   if(scope=='week'||exact){const o={...n};if(once!=k)o.to=once;(c.over||(c.over={}))[k]=o}
+   else if(scope=='all'){for(const a of series(c)){const moved=a.day!=day;Object.assign(a,n,{day});
+      if(moved)delete a.over;else for(const q in a.over||{})a.over[q]={...(a.over[q].off?{off:true}:{})}}}
+   else{const start=weekKeys(k)[0],moved=c.day!=day;
+    if(c.from&&c.from>=start){const first=weekKeys(k).find(q=>date(q).getDay()==day);if(first<c.from)c.from=first;Object.assign(c,n,{day});if(moved)delete c.over;else delete c.over?.[k]}
+    else{const later={},keep={};for(const[a,o]of Object.entries(c.over||{}))(a>=start?later:keep)[a]=o;delete later[k];
+     c.series=c.series||c.id;S.classes.push({...c,...n,day,id:uid('k'),from:start,over:moved?{}:later});c.until=start;c.over=keep}}
+   const all=series(c),first=all[0],last=all.at(-1);
+   if(from!=oldFrom){if(from)first.from=from;else delete first.from}
+   if(to!=oldTo){if(to)last.until=shift(to,1);else delete last.until}}
+  copen=null;save()},
+ cwipe:x=>{const c=S.classes.find(a=>a.id==x.id);if(!sure('Delete this class completely, from all weeks, past and future?'))return true;const gone=series(c);S.classes=S.classes.filter(a=>!gone.includes(a));copen=null;save()},
+ coff:x=>{if(!sure('Mark this class as not happening this week?'))return true;const c=S.classes.find(a=>a.id==x.id);(c.over||(c.over={}))[x.k]={...c.over?.[x.k],off:true};copen=null;save()},
+ cback:x=>{const o=S.classes.find(a=>a.id==x.id).over[x.k];delete o.off;delete o.to;save()},
+ cdel:x=>{const c=S.classes.find(a=>a.id==x.id),from=weekKeys(x.k)[0];if(!sure(c.date?'Delete this class?':'Delete from this week on? Earlier weeks are kept.'))return true;
+  if(c.date||(c.from&&c.from>=from))S.classes=S.classes.filter(a=>a!=c);else{c.until=from;for(const q in c.over||{})if(q>=from)delete c.over[q]}copen=null;save()},
+ padd:()=>{const name=$('p-name').value.trim(),start=readDate('p-start'),end=readDate('p-end');if(!name||!start||!end||end<start){alert('Enter a name, a start date and a last day.');return true}
+  if(S.plans.some(p=>start<=p.end&&end>=p.start)){alert('These dates overlap another plan.');return true}const id=uid('n');
+  const used=(S.saved||[]).find(x=>x.id==$('p-saved')?.value);
+  if(used)usePlan(used,id,start);else if($('p-copy').checked)S.items.push(...S.items.filter(i=>!i.only&&!i.plan&&!i.until).map(i=>({...i,id:uid('c'),plan:id,from:start,pauses:[]})));
+  S.plans.push({id,name,start,end});commit();return true},
+ psave:x=>{const p=S.plans.find(a=>a.id==x.id),old=(S.saved||(S.saved=[])).find(a=>same(a.name,p.name));if(old&&!confirm('A saved plan has this name. Replace it?'))return true;savePlan(p,old);alert('Saved. Pick it when you create a new plan.');save()},
+ sdel:x=>{if(!sure('Delete this saved plan?'))return true;S.saved=S.saved.filter(a=>a.id!=x.id);save()},
+ pdel:x=>{if(!sure('End this plan? Your usual list returns from today. Past days are kept.'))return true;const p=S.plans.find(a=>a.id==x.id),t=today();
+  if(p.start<t&&p.end>=t)p.end=shift(t,-1);else if(p.start>=t)S.plans=S.plans.filter(a=>a!=p);commit();return true},
+ badd:()=>{const a=$('b-start').value,z=$('b-end').value,name=$('b-name').value.trim()||(a&&z?a+'–'+z:'');
+  if(!name){alert('Give a name, or both hours.');return true}if((a||z)&&!(a&&z&&a<z)){alert('The end time must be after the start time.');return true}
+  if(S.blocks.some(b=>!b.until&&same(b.name,name))){duplicate();return true}
+  S.blocks=S.blocks.filter(b=>!same(b.name,name));const at=a?S.blocks.findIndex(b=>!b.until&&b.start>a):-1;S.blocks.splice(at<0?S.blocks.length:at,0,{name,...(a?{start:a,end:z}:{})});save()},
+ bsort:()=>{bsort=!bsort;bopen=null},
+ bopen:x=>{bopen=bopen==x.id?null:x.id},
+ bsave:x=>{const b=S.blocks.find(b=>!b.until&&b.name==x.id),a=$('be-start').value,z=$('be-end').value,name=$('be-name').value.trim();if(!name){alert('Give a name, or both hours.');return true}
+  if(a&&z&&z<=a){alert('The end time must be after the start time.');return true}
+  if(S.blocks.some(o=>o!=b&&!o.until&&same(o.name,name))){duplicate();return true}
+  if(a)b.start=a;else delete b.start;if(z)b.end=z;else delete b.end;if(name!=b.name)renameBlock(b.name,name);bopen=null;save()},
+ bdel:x=>{if(!sure('Delete this time block? Things in it move to Any time from today.'))return true;S.blocks.find(b=>b.name==x.id&&!b.until).until=today();save()},
+ tadd:()=>{const name=$('t-name').value.trim();if(name&&S.tags.some(t=>same(t.name,name))){duplicate();return true}if(name){S.tags.push({id:uid('t'),name,c:+$('t-col').value});save()}},
+ tdel:x=>{if(sure('Delete this tag?')){S.tags=S.tags.filter(t=>t.id!=x.id);save()}},
+ sound:()=>{S.sound=!S.sound;save()},
+ exp:()=>{exportData();return true}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+ if(x.v){view=x.v;arrange=false;bsort=false;versions=null;cweek=null;copen=null;sel=null;edit=false;arrange=false;open=null}
+ else if(b.id=='theme'){S.theme=THEMES[(THEMES.findIndex(t=>t[0]==S.theme)+1)%THEMES.length][0];save()}
+ else if(b.id=='help'){view=view=='help'?'today':'help';edit=false}
+ else if(x.a){if(A[x.a](x,b))return}else return;
+ render();
+ if(['open','copen','edit'].includes(x.a)){const p=m.querySelector('div.panel'),to=x.a=='edit'?(edit&&m.querySelector('[data-a=eall]')?.parentElement):p?.previousElementSibling;
+  to&&to.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}});
+document.addEventListener('change',e=>{const t=e.target,x=t.dataset;
+ if(t.id=='lang'){S.lang=t.value;save();render()}
+ else if(t.id=='imp'){if(t.files[0])importData(t.files[0])}
+ else if(x.chk)setValue(x.chk,t.checked?1:0);
+ else if(x.num)setValue(x.num,+t.value);
+ else if(x.page)change(d=>map(d,'page')[x.page]=Math.max(0,Math.floor(+t.value)||0))});
+document.addEventListener('input',e=>{if(e.target.id=='note'){put(cur(),d=>d.note=e.target.value);save(true)}});
+
+/* drag to reorder */
+let drag=null;
+function move(id,target,after){const a=S.items.findIndex(i=>i.id==id),it=S.items.splice(a,1)[0],b=S.items.findIndex(i=>i.id==target);S.items.splice(b+(after?1:0),0,it)}
+m.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-grab]');if(!h)return;drag={id:h.dataset.grab,row:h.closest('[data-row]')};drag.row.classList.add('drag');open=null;e.preventDefault()});
+addEventListener('pointermove',e=>{if(!drag)return;const r=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-row]');if(e.clientY<60)scrollBy(0,-12);else if(e.clientY>innerHeight-90)scrollBy(0,12);
+ if(!r){const z=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-block]');if(z&&drag.row.dataset.g=='a'&&!z.contains(drag.row))z.append(drag.row);return}
+ if(r==drag.row||r.dataset.g!=drag.row.dataset.g)return;const box=r.getBoundingClientRect();r[e.clientY>box.top+box.height/2?'after':'before'](drag.row)});
+function drop(){if(!drag)return;const row=drag.row,prev=row.previousElementSibling,next=row.nextElementSibling;
+ const g=row.dataset.g;
+ if(g=='a')saveArrange();else if(g=='blk')orderBlocks([...m.querySelectorAll('[data-g=blk]')].map(r=>r.dataset.row));else if(prev?.dataset.g==g)move(drag.id,prev.dataset.row,true);else if(next?.dataset.g==g)move(drag.id,next.dataset.row,false);drag=null;save();render()}
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+const typing=e=>e?.matches?.('textarea,input:not([type=checkbox]):not([type=file])');
+document.addEventListener('focusin',e=>{if(!typing(e.target))return;document.body.classList.add('typing');setTimeout(()=>{if(document.activeElement==e.target)e.target.scrollIntoView({block:'center'})},350)});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!typing(document.activeElement))document.body.classList.remove('typing')},150));
+m.addEventListener('keydown',e=>{const id=e.target.dataset?.grab;if(!id||!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();
+ const rows=[...m.querySelectorAll('[data-row]')],r=e.target.closest('[data-row]'),up=e.key=='ArrowUp',o=rows[rows.indexOf(r)+(up?-1:1)];
+ if(r.dataset.g=='a'){const sib=up?r.previousElementSibling:r.nextElementSibling,zones=[...m.querySelectorAll('[data-block]')],z=zones[zones.indexOf(r.parentElement)+(up?-1:1)];
+  if(sib)sib[up?'before':'after'](r);else if(z)z[up?'append':'prepend'](r);saveArrange();render();m.querySelector(`[data-grab="${id}"]`)?.focus()}
+ else if(o&&o.dataset.g=='blk'&&r.dataset.g=='blk'){o[up?'before':'after'](r);orderBlocks([...m.querySelectorAll('[data-g=blk]')].map(x=>x.dataset.row));save();render();[...m.querySelectorAll('[data-grab]')].find(x=>x.dataset.grab==id)?.focus()}
+ else if(o&&o.dataset.g==r.dataset.g){move(id,o.dataset.row,!up);save();render();m.querySelector(`[data-grab="${id}"]`)?.focus()}});
+
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&shown!=today()){shown=today();sel=null;S.survival=false;mon=date(shown);save();render()}});
+if(S.last!=shown)S.survival=false;S.last=shown;S.since=S.since||Date.now();save();render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script></body></html>
